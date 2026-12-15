@@ -1,0 +1,1972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Dental Care &amp; Cure Center — Patient &amp; Clinic Management</title>
+  <meta name="theme-color" content="#047857" />
+  <style>
+    :root {
+      --primary: #047857;
+      --primary-dark: #065f46;
+      --primary-light: #ecfdf5;
+      --primary-border: #a7f3d0;
+      --accent: #0f766e;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(180deg, #e6f4ef 0%, var(--bg) 220px);
+      background-attachment: fixed;
+      color: var(--text);
+      padding-bottom: 88px;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(4, 120, 87, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 15px;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sync-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .sync-pill:hover { background: #d1fae5; }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 18px 16px 24px;
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--accent) 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 18px 18px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-title {
+      font-size: 21px;
+      font-weight: 800;
+      margin: 0 0 4px;
+      letter-spacing: -0.3px;
+    }
+
+    .hero-sub {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .page-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 2px 0 3px;
+      letter-spacing: -0.3px;
+    }
+
+    .page-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-weight: 700;
+      font-size: 13.5px;
+      border-radius: 12px;
+      padding: 11px 15px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(4, 120, 87, 0.22);
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-hero {
+      background: #ffffff;
+      color: var(--primary-dark);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+    .btn-hero:hover { background: #f8fafc; }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-outline:hover { background: #f8fafc; border-color: #cbd5e1; }
+
+    .btn-soft {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border-color: var(--primary-border);
+    }
+    .btn-soft:hover { background: #d1fae5; }
+
+    .btn-dark {
+      background: #0f172a;
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+    .btn-danger:hover { background: #fee2e2; }
+
+    .btn-full { width: 100%; }
+    .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 10px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .stat-val {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 6px 0 4px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.4px;
+    }
+    .stat-val.green { color: var(--primary); }
+    .stat-val.amber { color: var(--warning); }
+    .stat-val.red { color: var(--danger); }
+    .stat-foot { font-size: 11px; color: var(--muted); line-height: 1.35; }
+
+    .form-group { margin-bottom: 12px; }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      font-family: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.12);
+    }
+
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .seg-bar {
+      display: flex;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 13px;
+      margin-bottom: 14px;
+      gap: 4px;
+    }
+
+    .seg-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 9px 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #475569;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: #fff;
+      color: var(--primary-dark);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+
+    .badge-green { background: var(--primary-light); color: var(--primary-dark); }
+    .badge-amber { background: var(--warning-bg); color: var(--warning); }
+    .badge-red { background: var(--danger-bg); color: var(--danger); }
+    .badge-gray { background: #f1f5f9; color: #475569; }
+
+    .item-row {
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .item-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .item-row:first-child { padding-top: 0; }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      padding: 6px 4px 10px;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    .nav-btn {
+      border: none;
+      background: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 4px 0;
+      border-radius: 10px;
+    }
+
+    .nav-btn.active { color: var(--primary); }
+    .nav-btn svg { width: 20px; height: 20px; stroke-width: 2.1; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      background: #fff;
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 22px 22px 0 0;
+      padding: 20px 18px 30px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .voucher-box {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 18px;
+      background: #fff;
+    }
+
+    .voucher-head {
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .rx-symbol {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--primary);
+      font-family: Georgia, serif;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .lock-overlay {
+      position: fixed;
+      inset: 0;
+      background: #f8fafc;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lock-overlay.open { display: flex; }
+
+    .toast {
+      position: fixed;
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      z-index: 90;
+      display: none;
+      box-shadow: var(--shadow-md);
+    }
+
+    .tab-section { display: none; }
+    .tab-section.active { display: block; }
+
+    @media print {
+      body * { visibility: hidden; }
+      #printArea, #printArea * { visibility: visible; }
+      #printArea { position: fixed; left: 0; top: 0; width: 100%; padding: 14px !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="lockScreen" class="lock-overlay">
+    <div class="card" style="width:100%; max-width:380px;">
+      <div style="text-align:center; margin-bottom:16px;">
+        <div class="brand-badge" style="margin:0 auto 10px; width:48px; height:48px; font-size:18px;" id="lockBadge">DC</div>
+        <h2 style="margin:0; font-size:19px;" id="lockClinicName">Dental Care &amp; Cure Center</h2>
+        <p style="margin:4px 0 0; font-size:12px; color:var(--muted);">Enter your Email/Mobile &amp; Password to unlock</p>
+      </div>
+      <div class="form-group">
+        <label>Email or Mobile Number</label>
+        <input type="text" id="unlockUser" placeholder="doctor@clinic.com or 017XXXXXXXX" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="unlockPass" placeholder="Enter password" />
+      </div>
+      <button class="btn btn-primary btn-full" onclick="attemptUnlock()">Unlock Clinic Ledger</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge" id="topBadge">DC</div>
+      <div style="min-width:0;">
+        <div class="brand-title" id="topClinicName">Dental Care &amp; Cure Center</div>
+        <div class="brand-sub" id="topDoctorName">Md. Sahab Uddin</div>
+      </div>
+    </div>
+    <button class="sync-pill" id="syncStatusPill" onclick="switchTab('settings')">● Local / Sheets</button>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. HOME / DASHBOARD -->
+    <section id="tab-home" class="tab-section active">
+      <div class="hero-banner">
+        <div class="hero-title" id="dashClinicTitle">Dental Care &amp; Cure Center</div>
+        <div class="hero-sub" id="dashSubtitle">Shiromoni Bazar, Khan Jahan Ali, Khulna · Currency: Taka (৳)</div>
+        <button class="btn btn-hero btn-full" onclick="openPatientModal()">
+          + New Appointment
+        </button>
+      </div>
+
+      <div class="grid-2">
+        <div class="stat-card">
+          <div class="stat-label">Monthly Patients</div>
+          <div class="stat-val" id="statMonthlyPatients">0</div>
+          <div class="stat-foot" id="statTotalPatientsFoot">Total registered: 0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Today's Income</div>
+          <div class="stat-val green" id="statTodayIncome">৳0</div>
+          <div class="stat-foot" id="statTodayDate">Collected today</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">This Month (In / Out)</div>
+          <div class="stat-val" id="statMonthIncome">৳0</div>
+          <div class="stat-foot" id="statMonthNet">Expenses: ৳0 · Net: ৳0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Patient Dues</div>
+          <div class="stat-val amber" id="statTotalDue">৳0</div>
+          <div class="stat-foot" id="statDueCount">0 patients with balance</div>
+        </div>
+      </div>
+
+      <div class="card" style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+        <div>
+          <div style="font-weight:800; font-size:14px;">Google Sheets Cross-Device Sync</div>
+          <div style="font-size:12px; color:var(--muted);" id="homeSyncDesc">Sync between Mobile &amp; Laptop via Google Sheets</div>
+        </div>
+        <button class="btn btn-soft btn-sm" onclick="quickSyncOrSettings()" id="homeSyncBtn">Sync / Link</button>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+          <div>
+            <div style="font-weight:800; font-size:16px;">Upcoming Appointed Patients</div>
+            <div style="font-size:12px; color:var(--muted);" id="upcomingCountText">0 scheduled visits ahead</div>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="openPatientModal()">Schedule Visit</button>
+        </div>
+        <div id="upcomingList"></div>
+      </div>
+    </section>
+
+    <!-- 2. PATIENTS DIRECTORY -->
+    <section id="tab-patients" class="tab-section">
+      <div class="page-title">Patients Directory</div>
+      <div class="page-sub" id="patientsDirSub">Stored privately on your device &amp; syncable to Google Sheets</div>
+
+      <button class="btn btn-primary btn-full" style="margin-bottom:12px;" onclick="openPatientModal()">
+        + Register Patient
+      </button>
+
+      <div class="form-group">
+        <input type="text" id="patientSearch" placeholder="Search by name, mobile, ID, address, or complaint..." oninput="renderPatients()" />
+      </div>
+
+      <div class="seg-bar">
+        <button class="seg-btn active" onclick="setPatientFilter('all', this)">All</button>
+        <button class="seg-btn" onclick="setPatientFilter('dues', this)">With Dues</button>
+        <button class="seg-btn" onclick="setPatientFilter('cleared', this)">Cleared</button>
+        <button class="seg-btn" onclick="setPatientFilter('upcoming', this)">Upcoming</button>
+      </div>
+
+      <div class="card" id="patientsList"></div>
+    </section>
+
+    <!-- 3. RX & BILLING -->
+    <section id="tab-rxbill" class="tab-section">
+      <div class="page-title">Rx &amp; Treatment Billing</div>
+      <div class="page-sub">Separate printable Digital Prescriptions (Rx) and Taka (৳) Money Receipts</div>
+
+      <div class="seg-bar">
+        <button class="seg-btn active" id="segRxBtn" onclick="switchRxBillSub('rx')">Digital Rx</button>
+        <button class="seg-btn" id="segBillBtn" onclick="switchRxBillSub('bill')">Billing &amp; Receipt</button>
+      </div>
+
+      <div class="card">
+        <label>Active Patient</label>
+        <select id="activePatientSelect" onchange="onSelectActivePatient()"></select>
+        <button class="btn btn-outline btn-full btn-sm" style="margin-top:8px;" onclick="openPatientModal()">+ Register New Patient</button>
+      </div>
+
+      <div id="sub-rx">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <strong style="font-size:15px;">Compose Prescription (Rx)</strong>
+            <button class="btn btn-outline btn-sm" onclick="resetRxForm()">New Blank Rx</button>
+          </div>
+          <div class="row-2">
+            <div class="form-group"><label>Rx Date</label><input type="date" id="rxDate" /></div>
+            <div class="form-group"><label>Next Appointment</label><input type="date" id="rxNextDate" /></div>
+          </div>
+          <div class="form-group"><label>Chief Complaint (C/C)</label><input type="text" id="rxCC" /></div>
+          <div class="form-group"><label>On Examination (O/E)</label><input type="text" id="rxOE" placeholder="e.g. Deep caries LR6, TTP (+)" /></div>
+          <div class="row-2">
+            <div class="form-group"><label>Diagnosis (Dx)</label><input type="text" id="rxDx" placeholder="e.g. Acute Irreversible Pulpitis" /></div>
+            <div class="form-group"><label>Investigations (Ix)</label><input type="text" id="rxIx" placeholder="e.g. RVG LR6 / OPG" /></div>
+          </div>
+
+          <div class="form-group">
+            <label>Select Bangladeshi Brand Medicine (Tap to add)</label>
+            <input type="text" id="rxMedSearch" placeholder="Search brand or generic (e.g. Napa, Moxacil)..." oninput="renderRxMedPicker()" style="margin-bottom:8px;" />
+            <div id="rxMedPicker" style="max-height:170px; overflow-y:auto; border:1px solid var(--border); border-radius:12px; padding:8px;"></div>
+          </div>
+
+          <div id="rxSelectedMeds" style="margin-bottom:12px;"></div>
+
+          <div class="form-group">
+            <label>Clinical Advice</label>
+            <textarea id="rxAdvice" rows="2">Rinse gently with warm salt water three times daily. Avoid hard or very hot/cold foods.</textarea>
+          </div>
+
+          <div class="row-2">
+            <button class="btn btn-primary" onclick="savePrescription()">✓ Save Prescription</button>
+            <button class="btn btn-outline" onclick="printVoucher('rx')">Print / PDF Rx</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span style="font-size:12px; font-weight:700; color:var(--muted);">Printable Rx Voucher Preview</span>
+            <button class="btn btn-soft btn-sm" onclick="printVoucher('rx')">Print Rx</button>
+          </div>
+          <div id="rxPreviewBox" class="voucher-box"></div>
+        </div>
+      </div>
+
+      <div id="sub-bill" style="display:none;">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <strong style="font-size:15px;">Treatment Billing Voucher (৳)</strong>
+            <button class="btn btn-outline btn-sm" onclick="resetBillForm()">Reset Bill</button>
+          </div>
+
+          <div class="form-group">
+            <label>Add Dental Procedure from Catalog</label>
+            <div style="display:flex; gap:8px;">
+              <select id="billProcSelect"></select>
+              <button class="btn btn-soft" onclick="addProcedureToBill()">+ Add</button>
+            </div>
+          </div>
+
+          <div id="billItemsList" style="margin-bottom:12px;"></div>
+
+          <div class="row-2">
+            <div class="form-group"><label>Discount (৳)</label><input type="number" id="billDiscount" value="0" min="0" oninput="renderBillPreview()" /></div>
+            <div class="form-group"><label>Paid Today (৳)</label><input type="number" id="billPaid" value="0" min="0" oninput="renderBillPreview()" /></div>
+          </div>
+
+          <div class="form-group">
+            <label>Payment Method</label>
+            <select id="billMethod">
+              <option value="Cash">Cash</option>
+              <option value="bKash">bKash</option>
+              <option value="Nagad">Nagad</option>
+              <option value="Card / Bank">Card / Bank</option>
+            </select>
+          </div>
+
+          <div class="row-2">
+            <button class="btn btn-primary" onclick="saveTreatmentBill()">✓ Save Bill &amp; Sync Ledger</button>
+            <button class="btn btn-outline" onclick="printVoucher('bill')">Print Money Receipt</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span style="font-size:12px; font-weight:700; color:var(--muted);">Separate Money Receipt Voucher</span>
+            <button class="btn btn-soft btn-sm" onclick="printVoucher('bill')">Print Receipt</button>
+          </div>
+          <div id="billPreviewBox" class="voucher-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CLINIC CATALOG -->
+    <section id="tab-catalog" class="tab-section">
+      <div class="page-title">Clinic Catalog</div>
+      <div class="page-sub">Admin-editable dental procedure rates (৳) &amp; Bangladeshi brand medicines</div>
+
+      <div class="seg-bar">
+        <button class="seg-btn active" id="catProcTab" onclick="switchCatalogSub('proc')">Procedures</button>
+        <button class="seg-btn" id="catMedTab" onclick="switchCatalogSub('med')">Medicines</button>
+      </div>
+
+      <div id="cat-proc-view">
+        <button class="btn btn-primary btn-full" style="margin-bottom:12px;" onclick="openProcModal()">+ Add Dental Procedure</button>
+        <div class="card" id="catalogProcList"></div>
+      </div>
+
+      <div id="cat-med-view" style="display:none;">
+        <button class="btn btn-primary btn-full" style="margin-bottom:12px;" onclick="openMedModal()">+ Add Bangladeshi Medicine</button>
+        <div class="card" id="catalogMedList"></div>
+      </div>
+    </section>
+
+    <!-- 5. ACCOUNTS & LEDGER -->
+    <section id="tab-accounts" class="tab-section">
+      <div class="page-title">Accounts &amp; Ledger</div>
+      <div class="page-sub">Daily, monthly &amp; yearly Taka (৳) summaries and patient-wise dues</div>
+
+      <div class="row-2" style="margin-bottom:12px;">
+        <button class="btn btn-primary" onclick="openLedgerModal('income')">+ Add Income</button>
+        <button class="btn btn-outline" onclick="openLedgerModal('expense')">+ Add Expense</button>
+      </div>
+
+      <div class="seg-bar">
+        <button class="seg-btn active" onclick="setAccountPeriod('daily', this)">Daily</button>
+        <button class="seg-btn" onclick="setAccountPeriod('monthly', this)">Monthly</button>
+        <button class="seg-btn" onclick="setAccountPeriod('yearly', this)">Yearly</button>
+      </div>
+
+      <div class="card" style="padding:12px;">
+        <label>Select Date</label>
+        <input type="date" id="accountDateInput" onchange="renderAccounts()" />
+      </div>
+
+      <div class="grid-2">
+        <div class="stat-card">
+          <div class="stat-label">Total Income</div>
+          <div class="stat-val green" id="accTotalIncome">৳0</div>
+          <div class="stat-foot" id="accIncomeSplit">Patient: ৳0 · Other: ৳0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Expenses</div>
+          <div class="stat-val red" id="accTotalExpense">৳0</div>
+          <div class="stat-foot" id="accExpenseCount">0 entries</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:800; font-size:15px; margin-bottom:10px;">Patient-Wise Account Ledger (Billed, Paid, Due)</div>
+        <div id="patientLedgerList"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px;">
+          <div style="font-weight:800; font-size:15px;">Income &amp; Expense Entries</div>
+          <button class="btn btn-danger btn-sm" onclick="clearFilteredLedgerEntries()">Delete Shown Entries</button>
+        </div>
+        <div id="ledgerEntriesList"></div>
+      </div>
+    </section>
+
+    <!-- 6. SETTINGS & GOOGLE SHEETS SYNC -->
+    <section id="tab-settings" class="tab-section">
+      <div class="page-title">Clinic Settings &amp; Sync</div>
+      <div class="page-sub">Clinic branding, Google Sheets cross-device sync, security lock &amp; backup restore</div>
+
+      <div class="card">
+        <div style="font-weight:800; font-size:16px; margin-bottom:4px;">Google Sheets Sync (Mobile + Laptop)</div>
+        <div style="font-size:12px; color:var(--muted); margin-bottom:12px; line-height:1.45;">
+          Deploy Apps Script as <strong>Web App</strong> (Execute as: <strong>Me</strong>, Who has access: <strong>Anyone</strong>) and paste the <code>/exec</code> URL below.
+        </div>
+        <div class="form-group">
+          <label>Google Apps Script Web App URL (/exec)</label>
+          <input type="url" id="setScriptUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+        </div>
+        <div class="form-group">
+          <label>Connected Google Account Email (Optional Note)</label>
+          <input type="email" id="setGoogleEmail" placeholder="yourname@gmail.com" />
+        </div>
+        <div class="row-2" style="margin-bottom:8px;">
+          <button class="btn btn-primary" onclick="saveGoogleConfig()">Save Link</button>
+          <button class="btn btn-soft" onclick="pushToGoogleSheets()">↑ Sync to Sheet</button>
+        </div>
+        <div class="row-2">
+          <button class="btn btn-outline btn-sm" onclick="pullFromGoogleSheets()">↓ Pull from Sheet</button>
+          <button class="btn btn-soft btn-sm" onclick="syncBothWays()">⇅ Sync Both Devices</button>
+        </div>
+        <div id="lastSyncInfo" style="font-size:11px; color:var(--muted); margin-top:8px;">Not synced yet.</div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:800; font-size:16px; margin-bottom:10px;">Clinic Profile &amp; Rx Header</div>
+        <div class="form-group"><label>Clinic Name</label><input type="text" id="setClinicName" /></div>
+        <div class="form-group"><label>Doctor / Dental Technologist Name</label><input type="text" id="setDoctorName" /></div>
+        <div class="form-group"><label>Qualifications &amp; Registration</label><input type="text" id="setDoctorQual" /></div>
+        <div class="form-group"><label>Clinic Address &amp; Phone</label><input type="text" id="setClinicAddress" /></div>
+        <div class="form-group"><label>Visiting Hours</label><input type="text" id="setVisitingHours" /></div>
+        <button class="btn btn-primary btn-full" onclick="saveClinicProfile()">✓ Save Clinic Header</button>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:800; font-size:16px; margin-bottom:4px;">Device Security Lock</div>
+        <div style="font-size:12px; color:var(--muted); margin-bottom:12px;">Protect local clinic records with Email/Phone &amp; Password</div>
+        <div class="form-group" style="display:flex; align-items:center; justify-content:space-between; border:1px solid var(--border); padding:10px 12px; border-radius:12px;">
+          <span style="font-weight:600; font-size:14px;">Enable Clinic Lock Screen</span>
+          <input type="checkbox" id="setLockEnabled" style="width:20px; height:20px;" />
+        </div>
+        <div class="form-group"><label>Email or Mobile Number</label><input type="text" id="setLockUser" placeholder="doctor@clinic.com or 017XXXXXXXX" /></div>
+        <div class="form-group"><label>Password</label><input type="password" id="setLockPass" placeholder="Min 4 characters" /></div>
+        <div class="form-group"><label>Confirm Password</label><input type="password" id="setLockConfirm" placeholder="Re-enter password" /></div>
+        <button class="btn btn-dark btn-full" onclick="saveSecuritySettings()">Save Security Settings</button>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:800; font-size:16px; margin-bottom:4px;">Offline File Backup &amp; Restore</div>
+        <div style="font-size:12px; color:var(--muted); margin-bottom:12px;">Export all data to a JSON file or restore from a saved file.</div>
+        <div class="row-2">
+          <button class="btn btn-soft" onclick="exportJsonBackup()">Download Backup (.json)</button>
+          <label class="btn btn-outline" style="margin:0; cursor:pointer;">
+            Restore File
+            <input type="file" accept=".json" style="display:none;" onchange="importJsonBackup(event)" />
+          </label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="printArea" style="display:none;"></div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" id="nav-home" onclick="switchTab('home')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="nav-btn" id="nav-patients" onclick="switchTab('patients')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>Patients</span>
+    </button>
+    <button class="nav-btn" id="nav-rxbill" onclick="switchTab('rxbill')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      <span>Rx &amp; Bill</span>
+    </button>
+    <button class="nav-btn" id="nav-catalog" onclick="switchTab('catalog')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      <span>Catalog</span>
+    </button>
+    <button class="nav-btn" id="nav-accounts" onclick="switchTab('accounts')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      <span>Accounts</span>
+    </button>
+    <button class="nav-btn" id="nav-settings" onclick="switchTab('settings')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>Settings</span>
+    </button>
+  </nav>
+
+  <!-- MODALS -->
+  <div id="patientModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <strong style="font-size:17px;">Register Patient / Appointment</strong>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('patientModal')">Close</button>
+      </div>
+      <input type="hidden" id="editPatientId" />
+      <div class="form-group"><label>Patient Name *</label><input type="text" id="pName" /></div>
+      <div class="row-2">
+        <div class="form-group"><label>Mobile No *</label><input type="tel" id="pMobile" /></div>
+        <div class="form-group"><label>Age</label><input type="number" id="pAge" /></div>
+      </div>
+      <div class="row-2">
+        <div class="form-group"><label>Gender</label><select id="pGender"><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select></div>
+        <div class="form-group"><label>Occupation</label><input type="text" id="pOccupation" /></div>
+      </div>
+      <div class="form-group"><label>Address</label><input type="text" id="pAddress" /></div>
+      <div class="form-group"><label>Chief Complaint *</label><input type="text" id="pComplaint" /></div>
+      <div class="row-2">
+        <div class="form-group"><label>Appointment Date</label><input type="date" id="pAppDate" /></div>
+        <div class="form-group"><label>Appointment Time</label><input type="time" id="pAppTime" value="17:30" /></div>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="savePatient()">Save Patient &amp; Appointment</button>
+    </div>
+  </div>
+
+  <div id="procModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <strong style="font-size:17px;">Dental Procedure &amp; Rate (৳)</strong>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('procModal')">Close</button>
+      </div>
+      <input type="hidden" id="editProcId" />
+      <div class="form-group"><label>Procedure Name *</label><input type="text" id="procName" /></div>
+      <div class="row-2">
+        <div class="form-group"><label>Category</label><input type="text" id="procCat" /></div>
+        <div class="form-group"><label>Rate in Taka (৳) *</label><input type="number" id="procRate" /></div>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="saveProcedure()">Save Procedure</button>
+    </div>
+  </div>
+
+  <div id="medModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <strong style="font-size:17px;">Bangladeshi Brand Medicine</strong>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('medModal')">Close</button>
+      </div>
+      <input type="hidden" id="editMedId" />
+      <div class="row-2">
+        <div class="form-group"><label>Brand Name &amp; Type *</label><input type="text" id="medBrand" /></div>
+        <div class="form-group"><label>Strength *</label><input type="text" id="medStrength" /></div>
+      </div>
+      <div class="form-group"><label>Generic Name *</label><input type="text" id="medGeneric" /></div>
+      <div class="row-2">
+        <div class="form-group"><label>Default Dose</label><input type="text" id="medDose" value="1+0+1" /></div>
+        <div class="form-group"><label>Duration &amp; Instruction</label><input type="text" id="medDuration" value="After meal · 5 days" /></div>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="saveMedicine()">Save Medicine</button>
+    </div>
+  </div>
+
+  <div id="ledgerModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <strong style="font-size:17px;" id="ledgerModalTitle">Add Income / Expense</strong>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('ledgerModal')">Close</button>
+      </div>
+      <input type="hidden" id="ledgerType" value="income" />
+      <div class="form-group"><label>Date</label><input type="date" id="ledgerDate" /></div>
+      <div class="form-group" id="ledgerPatientWrap">
+        <label>Link Patient (Optional — leave blank for Non-Patient income)</label>
+        <select id="ledgerPatientSelect"></select>
+      </div>
+      <div class="form-group"><label>Sector / Description *</label><input type="text" id="ledgerSector" /></div>
+      <div class="form-group"><label>Amount in Taka (৳) *</label><input type="number" id="ledgerAmount" /></div>
+      <button class="btn btn-primary btn-full" onclick="saveLedgerEntry()">Save Entry</button>
+    </div>
+  </div>
+
+<script>
+  const STORAGE_KEY = 'dental_pm_bd_en_v5';
+  const todayStr = () => new Date().toISOString().split('T')[0];
+
+  const defaultState = {
+    updatedAt: new Date().toISOString(),
+    clinic: {
+      name: 'Dental Care & Cure Center',
+      doctor: 'Md. Sahab Uddin',
+      qual: 'Diploma in Dental Technology (BTEB) · RVG & Digital Dental Care',
+      address: 'Shiromoni Bazar, Khan Jahan Ali, Khulna · Tel: 01700-000000',
+      visitingHours: 'Sat - Thu: 4:00 PM - 9:00 PM'
+    },
+    sync: { scriptUrl: '', googleEmail: '', lastSyncedAt: '' },
+    security: { enabled: false, user: '', pass: '' },
+    deletedIds: {
+      patients: [],
+      procedures: [],
+      medicines: [],
+      ledger: [],
+      prescriptions: [],
+      bills: []
+    },
+    patients: [
+      {
+        id: 'DC-1001', name: 'Md. Rafiqul Islam', mobile: '01715884422', age: 38,
+        gender: 'Male', occupation: 'Banker', address: 'Shiromoni, Khulna',
+        complaint: 'Severe throbbing pain in lower right molar (LR6)',
+        nextAppointment: todayStr(), appointmentTime: '17:30',
+        totalBilled: 7500, totalPaid: 4500, createdAt: todayStr()
+      },
+      {
+        id: 'DC-1002', name: 'Nusrat Jahan', mobile: '01819334455', age: 27,
+        gender: 'Female', occupation: 'Lecturer', address: 'Khulna',
+        complaint: 'Bleeding gums and stains on lower anterior teeth',
+        nextAppointment: todayStr(), appointmentTime: '18:30',
+        totalBilled: 1500, totalPaid: 1500, createdAt: todayStr()
+      }
+    ],
+    procedures: [
+      { id: 'P1', name: 'Consultation & Oral Examination', category: 'Consultation', rate: 500 },
+      { id: 'P2', name: 'Digital Dental X-Ray (RVG)', category: 'Radiology', rate: 400 },
+      { id: 'P3', name: 'Ultrasonic Scaling & Polishing', category: 'Periodontics', rate: 1500 },
+      { id: 'P4', name: 'Light-Cure Composite Filling', category: 'Restorative', rate: 2000 },
+      { id: 'P5', name: 'Root Canal Treatment (Single Visit)', category: 'Endodontics', rate: 4500 },
+      { id: 'P6', name: 'Zirconia Ceramic Crown', category: 'Prosthodontics', rate: 8000 }
+    ],
+    medicines: [
+      { id: 'M1', brand: 'Tab. Napa', strength: '500mg', generic: 'Paracetamol', dose: '1+0+1', duration: 'After meal · 5 days' },
+      { id: 'M2', brand: 'Tab. Napa Extra', strength: '500mg+65mg', generic: 'Paracetamol + Caffeine', dose: '1+0+1', duration: 'After meal · 5 days' },
+      { id: 'M3', brand: 'Tab. Tory', strength: '90mg', generic: 'Etoricoxib', dose: '0+0+1', duration: 'After meal · 5 days' },
+      { id: 'M4', brand: 'Cap. Moxacil', strength: '500mg', generic: 'Amoxicillin', dose: '1+1+1', duration: 'After meal · 7 days' },
+      { id: 'M5', brand: 'Tab. Filmet', strength: '400mg', generic: 'Metronidazole', dose: '1+1+1', duration: 'After meal · 5 days' },
+      { id: 'M6', brand: 'Cap. Seclo', strength: '20mg', generic: 'Omeprazole', dose: '1+0+1', duration: '30 min before meal · 7 days' }
+    ],
+    prescriptions: [],
+    bills: [],
+    ledger: [
+      { id: 'L1', type: 'income', date: todayStr(), patientId: 'DC-1001', patientName: 'Md. Rafiqul Islam', sector: 'RCT Advance Payment', amount: 3000 },
+      { id: 'L2', type: 'income', date: todayStr(), patientId: 'DC-1002', patientName: 'Nusrat Jahan', sector: 'Ultrasonic Scaling', amount: 1500 },
+      { id: 'L3', type: 'expense', date: todayStr(), patientId: '', patientName: '', sector: 'Dental Composite & Gloves Supply', amount: 1800 }
+    ]
+  };
+
+  function normalizeState(raw) {
+    const merged = {
+      ...defaultState,
+      ...(raw || {}),
+      clinic: { ...defaultState.clinic, ...((raw && raw.clinic) || {}) },
+      sync: { ...defaultState.sync, ...((raw && raw.sync) || {}) },
+      security: { ...defaultState.security, ...((raw && raw.security) || {}) },
+      deletedIds: {
+        patients: Array.isArray(raw && raw.deletedIds && raw.deletedIds.patients) ? raw.deletedIds.patients : [],
+        procedures: Array.isArray(raw && raw.deletedIds && raw.deletedIds.procedures) ? raw.deletedIds.procedures : [],
+        medicines: Array.isArray(raw && raw.deletedIds && raw.deletedIds.medicines) ? raw.deletedIds.medicines : [],
+        ledger: Array.isArray(raw && raw.deletedIds && raw.deletedIds.ledger) ? raw.deletedIds.ledger : [],
+        prescriptions: Array.isArray(raw && raw.deletedIds && raw.deletedIds.prescriptions) ? raw.deletedIds.prescriptions : [],
+        bills: Array.isArray(raw && raw.deletedIds && raw.deletedIds.bills) ? raw.deletedIds.bills : []
+      }
+    };
+    merged.patients = Array.isArray(merged.patients) ? merged.patients : [];
+    merged.procedures = Array.isArray(merged.procedures) ? merged.procedures : [];
+    merged.medicines = Array.isArray(merged.medicines) ? merged.medicines : [];
+    merged.ledger = Array.isArray(merged.ledger) ? merged.ledger : [];
+    merged.prescriptions = Array.isArray(merged.prescriptions) ? merged.prescriptions : [];
+    merged.bills = Array.isArray(merged.bills) ? merged.bills : [];
+    return merged;
+  }
+
+  let state = normalizeState(JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || defaultState);
+  let patientFilter = 'all';
+  let accountPeriod = 'daily';
+  let currentRxMeds = [];
+  let currentBillItems = [];
+
+  function saveState() {
+    state.updatedAt = new Date().toISOString();
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    setTimeout(() => { t.style.display = 'none'; }, 2800);
+  }
+
+  function formatTaka(num) { return '৳' + Number(num || 0).toLocaleString('en-IN'); }
+  function getInitials(name) { return (name || 'DC').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase(); }
+
+  function switchTab(tab) {
+    document.querySelectorAll('.tab-section').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+    document.getElementById('nav-' + tab).classList.add('active');
+    renderAll();
+  }
+
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+  function sendWhatsAppReminder(patientId) {
+    const p = state.patients.find(x => x.id === patientId);
+    if (!p) return;
+    let phone = (p.mobile || '').replace(/[^0-9]/g, '');
+    if (phone.startsWith('0')) phone = '88' + phone;
+    else if (!phone.startsWith('88')) phone = '880' + phone;
+    const due = Math.max(0, Number(p.totalBilled || 0) - Number(p.totalPaid || 0));
+    const appDate = p.nextAppointment || 'scheduled date';
+    const msg = `Hello ${p.name},
+Welcome from ${state.clinic.name}. You have a dental appointment scheduled on ${appDate}. Current due balance: BDT ${due}. Please arrive on time. Thank you.`;
+    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+
+  function openPatientModal(id = '') {
+    document.getElementById('editPatientId').value = id;
+    if (id) {
+      const p = state.patients.find(x => x.id === id);
+      document.getElementById('pName').value = p.name;
+      document.getElementById('pMobile').value = p.mobile;
+      document.getElementById('pAge').value = p.age;
+      document.getElementById('pGender').value = p.gender;
+      document.getElementById('pOccupation').value = p.occupation;
+      document.getElementById('pAddress').value = p.address;
+      document.getElementById('pComplaint').value = p.complaint;
+      document.getElementById('pAppDate').value = p.nextAppointment;
+      document.getElementById('pAppTime').value = p.appointmentTime || '17:30';
+    } else {
+      document.getElementById('pName').value = '';
+      document.getElementById('pMobile').value = '';
+      document.getElementById('pAge').value = '';
+      document.getElementById('pGender').value = 'Male';
+      document.getElementById('pOccupation').value = '';
+      document.getElementById('pAddress').value = '';
+      document.getElementById('pComplaint').value = '';
+      document.getElementById('pAppDate').value = todayStr();
+      document.getElementById('pAppTime').value = '17:30';
+    }
+    openModal('patientModal');
+  }
+
+  function savePatient() {
+    const id = document.getElementById('editPatientId').value;
+    const name = document.getElementById('pName').value.trim();
+    const mobile = document.getElementById('pMobile').value.trim();
+    if (!name || !mobile) { alert('Please enter patient name and mobile number.'); return; }
+    const data = {
+      name, mobile,
+      age: Number(document.getElementById('pAge').value || 0),
+      gender: document.getElementById('pGender').value,
+      occupation: document.getElementById('pOccupation').value.trim(),
+      address: document.getElementById('pAddress').value.trim(),
+      complaint: document.getElementById('pComplaint').value.trim(),
+      nextAppointment: document.getElementById('pAppDate').value,
+      appointmentTime: document.getElementById('pAppTime').value
+    };
+    if (id) {
+      const idx = state.patients.findIndex(x => x.id === id);
+      state.patients[idx] = { ...state.patients[idx], ...data };
+    } else {
+      const newId = 'DC-' + Date.now().toString().slice(-5);
+      state.deletedIds.patients = state.deletedIds.patients.filter(x => x !== newId);
+      state.patients.unshift({ id: newId, ...data, totalBilled: 0, totalPaid: 0, createdAt: todayStr() });
+    }
+    saveState();
+    closeModal('patientModal');
+    renderAll();
+    showToast('Patient & appointment saved');
+  }
+
+  function deletePatient(id) {
+    const p = state.patients.find(x => x.id === id);
+    if (!p) return;
+    if (!confirm(`Delete patient "${p.name}" (${p.id}) and their linked records?`)) return;
+    if (!state.deletedIds.patients.includes(id)) state.deletedIds.patients.push(id);
+    state.ledger.forEach(l => {
+      if (l.patientId === id && l.id && !state.deletedIds.ledger.includes(l.id)) state.deletedIds.ledger.push(l.id);
+    });
+    state.prescriptions.forEach(rx => {
+      if (rx.patientId === id && rx.id && !state.deletedIds.prescriptions.includes(rx.id)) state.deletedIds.prescriptions.push(rx.id);
+    });
+    state.bills.forEach(b => {
+      if (b.patientId === id && b.id && !state.deletedIds.bills.includes(b.id)) state.deletedIds.bills.push(b.id);
+    });
+    state.patients = state.patients.filter(x => x.id !== id);
+    state.ledger = state.ledger.filter(l => l.patientId !== id);
+    state.prescriptions = state.prescriptions.filter(rx => rx.patientId !== id);
+    state.bills = state.bills.filter(b => b.patientId !== id);
+    saveState();
+    renderAll();
+    showToast('Patient deleted');
+  }
+
+  function markVisitDone(id) {
+    const p = state.patients.find(x => x.id === id);
+    if (p) { p.nextAppointment = ''; saveState(); renderAll(); showToast('Appointment marked completed'); }
+  }
+
+  function goToRxOrBill(patientId, mode) {
+    switchTab('rxbill');
+    document.getElementById('activePatientSelect').value = patientId;
+    onSelectActivePatient();
+    switchRxBillSub(mode);
+  }
+
+  function setPatientFilter(f, btn) {
+    patientFilter = f;
+    document.querySelectorAll('#tab-patients .seg-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderPatients();
+  }
+
+  function renderPatients() {
+    const q = (document.getElementById('patientSearch').value || '').toLowerCase();
+    const list = state.patients.filter(p => {
+      const due = Math.max(0, Number(p.totalBilled || 0) - Number(p.totalPaid || 0));
+      if (patientFilter === 'dues' && due <= 0) return false;
+      if (patientFilter === 'cleared' && due > 0) return false;
+      if (patientFilter === 'upcoming' && !p.nextAppointment) return false;
+      return `${p.name} ${p.mobile} ${p.id} ${p.address} ${p.complaint}`.toLowerCase().includes(q);
+    });
+
+    const container = document.getElementById('patientsList');
+    if (!list.length) {
+      container.innerHTML = '<div style="text-align:center; color:var(--muted); padding:16px;">No matching patients found.</div>';
+      return;
+    }
+
+    container.innerHTML = list.map(p => {
+      const due = Math.max(0, Number(p.totalBilled || 0) - Number(p.totalPaid || 0));
+      return `
+        <div class="item-row">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <div>
+              <strong>${p.name}</strong> <span class="badge badge-gray">${p.id}</span>
+              <div style="font-size:12px; color:var(--muted); margin-top:2px;">${p.mobile} · ${p.age}y ${p.gender} · ${p.address || 'N/A'}</div>
+              <div style="font-size:12px; margin-top:4px;">C/C: ${p.complaint || 'General checkup'}</div>
+            </div>
+            <div style="text-align:right; flex-shrink:0;">
+              <div style="font-weight:800; color:${due > 0 ? 'var(--warning)' : 'var(--primary)'};">
+                ${due > 0 ? 'Due ' + formatTaka(due) : 'Cleared'}
+              </div>
+              <div style="font-size:11px; color:var(--muted);">Billed ${formatTaka(p.totalBilled)}</div>
+            </div>
+          </div>
+          <div style="display:flex; gap:6px; margin-top:8px; flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="goToRxOrBill('${p.id}','rx')">Write Rx</button>
+            <button class="btn btn-outline btn-sm" onclick="goToRxOrBill('${p.id}','bill')">Bill / Receipt</button>
+            <button class="btn btn-soft btn-sm" onclick="sendWhatsAppReminder('${p.id}')">WhatsApp Reminder</button>
+            <button class="btn btn-outline btn-sm" onclick="openPatientModal('${p.id}')">Edit</button>
+            <button class="btn btn-danger btn-sm" onclick="deletePatient('${p.id}')">Delete</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function switchRxBillSub(mode) {
+    document.getElementById('sub-rx').style.display = mode === 'rx' ? 'block' : 'none';
+    document.getElementById('sub-bill').style.display = mode === 'bill' ? 'block' : 'none';
+    document.getElementById('segRxBtn').classList.toggle('active', mode === 'rx');
+    document.getElementById('segBillBtn').classList.toggle('active', mode === 'bill');
+    renderRxPreview();
+    renderBillPreview();
+  }
+
+  function onSelectActivePatient() {
+    const pid = document.getElementById('activePatientSelect').value;
+    const p = state.patients.find(x => x.id === pid);
+    if (p) {
+      document.getElementById('rxCC').value = p.complaint || '';
+      document.getElementById('rxNextDate').value = p.nextAppointment || '';
+    }
+    renderRxPreview();
+    renderBillPreview();
+  }
+
+  function renderRxMedPicker() {
+    const q = (document.getElementById('rxMedSearch').value || '').toLowerCase();
+    const filtered = state.medicines.filter(m => `${m.brand} ${m.strength} ${m.generic}`.toLowerCase().includes(q));
+    document.getElementById('rxMedPicker').innerHTML = filtered.map(m => `
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:7px 4px; border-bottom:1px solid #f1f5f9;">
+        <div>
+          <div style="font-weight:600; font-size:13px;">${m.brand} ${m.strength} <span style="color:var(--primary);">(${m.generic})</span></div>
+          <div style="font-size:11px; color:var(--muted);">${m.dose} · ${m.duration}</div>
+        </div>
+        <button class="btn btn-soft btn-sm" onclick="addMedToRx('${m.id}')">+ Add</button>
+      </div>
+    `).join('');
+  }
+
+  function addMedToRx(medId) {
+    const m = state.medicines.find(x => x.id === medId);
+    if (!m) return;
+    currentRxMeds.push({ ...m });
+    renderSelectedRxMeds();
+    renderRxPreview();
+  }
+
+  function removeMedFromRx(idx) {
+    currentRxMeds.splice(idx, 1);
+    renderSelectedRxMeds();
+    renderRxPreview();
+  }
+
+  function renderSelectedRxMeds() {
+    const box = document.getElementById('rxSelectedMeds');
+    if (!currentRxMeds.length) {
+      box.innerHTML = '<div style="font-size:12px; color:var(--muted);">No medicines added to Rx yet.</div>';
+      return;
+    }
+    box.innerHTML = currentRxMeds.map((m, i) => `
+      <div style="background:var(--primary-light); border:1px solid var(--primary-border); border-radius:10px; padding:8px 10px; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <strong style="font-size:13px;">${i + 1}. ${m.brand} ${m.strength} (${m.generic})</strong>
+          <div style="font-size:12px; color:#334155;">${m.dose} — ${m.duration}</div>
+        </div>
+        <button class="btn btn-danger btn-sm" onclick="removeMedFromRx(${i})">✕</button>
+      </div>
+    `).join('');
+  }
+
+  function resetRxForm() {
+    currentRxMeds = [];
+    document.getElementById('rxOE').value = '';
+    document.getElementById('rxDx').value = '';
+    document.getElementById('rxIx').value = '';
+    renderSelectedRxMeds();
+    renderRxPreview();
+  }
+
+  function renderRxPreview() {
+    const pid = document.getElementById('activePatientSelect').value;
+    const p = state.patients.find(x => x.id === pid) || { name: 'Select Patient', age: '-', gender: '-', mobile: '-', id: '-' };
+    const date = document.getElementById('rxDate').value || todayStr();
+    const cc = document.getElementById('rxCC').value;
+    const oe = document.getElementById('rxOE').value;
+    const dx = document.getElementById('rxDx').value;
+    const ix = document.getElementById('rxIx').value;
+    const advice = document.getElementById('rxAdvice').value;
+    const nextDate = document.getElementById('rxNextDate').value;
+
+    document.getElementById('rxPreviewBox').innerHTML = `
+      <div class="voucher-head">
+        <div style="font-size:18px; font-weight:800; color:var(--primary);">${state.clinic.name}</div>
+        <div style="font-size:11px; color:var(--muted);">${state.clinic.address} · ${state.clinic.visitingHours || ''}</div>
+        <div style="margin-top:6px; font-weight:700; font-size:14px;">${state.clinic.doctor}</div>
+        <div style="font-size:11px; color:#475569;">${state.clinic.qual}</div>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:10px; border-bottom:1px dashed var(--border); padding-bottom:8px;">
+        <div><strong>Patient:</strong> ${p.name} (${p.id})<br/><strong>Mobile:</strong> ${p.mobile}</div>
+        <div style="text-align:right;"><strong>Age/Sex:</strong> ${p.age}y / ${p.gender}<br/><strong>Date:</strong> ${date}</div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1.6fr; gap:12px; font-size:12px;">
+        <div style="border-right:1px solid var(--border); padding-right:8px;">
+          <p style="margin:0 0 8px;"><strong>C/C:</strong><br/>${cc || '-'}</p>
+          <p style="margin:0 0 8px;"><strong>O/E:</strong><br/>${oe || '-'}</p>
+          <p style="margin:0 0 8px;"><strong>Dx:</strong><br/>${dx || '-'}</p>
+          <p style="margin:0;"><strong>Ix:</strong><br/>${ix || '-'}</p>
+        </div>
+        <div>
+          <div class="rx-symbol">Rx</div>
+          ${currentRxMeds.length ? currentRxMeds.map((m, i) => `
+            <div style="margin-bottom:8px;">
+              <strong>${i + 1}. ${m.brand} ${m.strength}</strong> <span style="color:#475569;">(${m.generic})</span><br/>
+              <span style="color:#334155;">Sig: ${m.dose} — ${m.duration}</span>
+            </div>
+          `).join('') : '<div style="color:var(--muted);">No medicines selected</div>'}
+          <div style="margin-top:12px; padding-top:8px; border-top:1px dashed var(--border); font-size:11px;">
+            <strong>Advice:</strong> ${advice}
+          </div>
+          ${nextDate ? `<div style="margin-top:6px; font-weight:700; color:var(--primary);">Next Visit: ${nextDate}</div>` : ''}
+        </div>
+      </div>
+    `;
+  }
+
+  function savePrescription() {
+    const pid = document.getElementById('activePatientSelect').value;
+    const p = state.patients.find(x => x.id === pid);
+    if (!p) return;
+    const nextDate = document.getElementById('rxNextDate').value;
+    if (nextDate) p.nextAppointment = nextDate;
+    state.prescriptions.unshift({
+      id: 'RX-' + Date.now(), patientId: p.id, patientName: p.name,
+      date: document.getElementById('rxDate').value || todayStr(),
+      cc: document.getElementById('rxCC').value, oe: document.getElementById('rxOE').value,
+      dx: document.getElementById('rxDx').value, meds: [...currentRxMeds]
+    });
+    saveState();
+    renderAll();
+    showToast('Prescription saved!');
+  }
+
+  function addProcedureToBill() {
+    const procId = document.getElementById('billProcSelect').value;
+    const proc = state.procedures.find(x => x.id === procId);
+    if (!proc) return;
+    currentBillItems.push({ name: proc.name, rate: Number(proc.rate) });
+    renderBillItems();
+    renderBillPreview();
+  }
+
+  function removeBillItem(idx) {
+    currentBillItems.splice(idx, 1);
+    renderBillItems();
+    renderBillPreview();
+  }
+
+  function resetBillForm() {
+    currentBillItems = [];
+    document.getElementById('billDiscount').value = 0;
+    document.getElementById('billPaid').value = 0;
+    renderBillItems();
+    renderBillPreview();
+  }
+
+  function renderBillItems() {
+    const box = document.getElementById('billItemsList');
+    if (!currentBillItems.length) {
+      box.innerHTML = '<div style="font-size:12px; color:var(--muted);">No dental procedures added to this bill yet.</div>';
+      return;
+    }
+    box.innerHTML = currentBillItems.map((item, i) => `
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:7px 10px; background:#f8fafc; border:1px solid var(--border); border-radius:10px; margin-bottom:6px;">
+        <span style="font-size:13px; font-weight:600;">${i + 1}. ${item.name}</span>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <strong>${formatTaka(item.rate)}</strong>
+          <button class="btn btn-danger btn-sm" onclick="removeBillItem(${i})">✕</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function getBillTotals() {
+    const subtotal = currentBillItems.reduce((s, x) => s + Number(x.rate || 0), 0);
+    const discount = Number(document.getElementById('billDiscount').value || 0);
+    const net = Math.max(0, subtotal - discount);
+    const paid = Number(document.getElementById('billPaid').value || 0);
+    const due = Math.max(0, net - paid);
+    return { subtotal, discount, net, paid, due };
+  }
+
+  function renderBillPreview() {
+    const pid = document.getElementById('activePatientSelect').value;
+    const p = state.patients.find(x => x.id === pid) || { name: 'Select Patient', mobile: '-', id: '-' };
+    const { subtotal, discount, net, paid, due } = getBillTotals();
+    const method = document.getElementById('billMethod').value;
+
+    document.getElementById('billPreviewBox').innerHTML = `
+      <div class="voucher-head" style="display:flex; justify-content:space-between; align-items:flex-start;">
+        <div>
+          <div style="font-size:17px; font-weight:800; color:var(--primary);">${state.clinic.name}</div>
+          <div style="font-size:11px; color:var(--muted);">${state.clinic.address}</div>
+        </div>
+        <span class="badge badge-green">MONEY RECEIPT</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:10px;">
+        <div><strong>Patient:</strong> ${p.name} (${p.id})<br/><strong>Mobile:</strong> ${p.mobile}</div>
+        <div style="text-align:right;"><strong>Date:</strong> ${todayStr()}<br/><strong>Method:</strong> ${method}</div>
+      </div>
+      <table style="width:100%; border-collapse:collapse; font-size:12px; margin-bottom:10px;">
+        <thead>
+          <tr style="background:#f1f5f9; text-align:left;">
+            <th style="padding:6px;">#</th>
+            <th style="padding:6px;">Dental Treatment / Procedure</th>
+            <th style="padding:6px; text-align:right;">Amount (৳)</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${currentBillItems.length ? currentBillItems.map((it, idx) => `
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:6px;">${idx + 1}</td>
+              <td style="padding:6px;">${it.name}</td>
+              <td style="padding:6px; text-align:right;">${formatTaka(it.rate)}</td>
+            </tr>
+          `).join('') : '<tr><td colspan="3" style="padding:8px; color:var(--muted);">No items</td></tr>'}
+        </tbody>
+      </table>
+      <div style="font-size:12px; text-align:right; line-height:1.7;">
+        <div>Subtotal: <strong>${formatTaka(subtotal)}</strong></div>
+        <div>Discount: <strong>${formatTaka(discount)}</strong></div>
+        <div style="font-size:14px;">Net Payable: <strong>${formatTaka(net)}</strong></div>
+        <div style="color:var(--primary);">Paid Today: <strong>${formatTaka(paid)}</strong></div>
+        <div style="color:var(--danger);">Current Bill Due: <strong>${formatTaka(due)}</strong></div>
+      </div>
+    `;
+  }
+
+  function saveTreatmentBill() {
+    const pid = document.getElementById('activePatientSelect').value;
+    const p = state.patients.find(x => x.id === pid);
+    if (!p || !currentBillItems.length) { alert('Please select a patient and add at least one dental procedure.'); return; }
+    const { net, paid } = getBillTotals();
+    p.totalBilled = Number(p.totalBilled || 0) + net;
+    p.totalPaid = Number(p.totalPaid || 0) + paid;
+    state.bills.unshift({ id: 'BILL-' + Date.now(), patientId: p.id, date: todayStr(), net, paid });
+    if (paid > 0) {
+      state.ledger.unshift({
+        id: 'L-' + Date.now(), type: 'income', date: todayStr(),
+        patientId: p.id, patientName: p.name,
+        sector: currentBillItems.map(x => x.name).join(', '), amount: paid
+      });
+    }
+    saveState();
+    resetBillForm();
+    renderAll();
+    showToast('Treatment bill saved & synced to accounts!');
+  }
+
+  function printVoucher(type) {
+    renderRxPreview();
+    renderBillPreview();
+    const html = type === 'rx' ? document.getElementById('rxPreviewBox').innerHTML : document.getElementById('billPreviewBox').innerHTML;
+    const area = document.getElementById('printArea');
+    area.innerHTML = html;
+    area.style.display = 'block';
+    window.print();
+    area.style.display = 'none';
+  }
+
+  function switchCatalogSub(sub) {
+    document.getElementById('cat-proc-view').style.display = sub === 'proc' ? 'block' : 'none';
+    document.getElementById('cat-med-view').style.display = sub === 'med' ? 'block' : 'none';
+    document.getElementById('catProcTab').classList.toggle('active', sub === 'proc');
+    document.getElementById('catMedTab').classList.toggle('active', sub === 'med');
+  }
+
+  function openProcModal(id = '') {
+    document.getElementById('editProcId').value = id;
+    if (id) {
+      const pr = state.procedures.find(x => x.id === id);
+      document.getElementById('procName').value = pr.name;
+      document.getElementById('procCat').value = pr.category;
+      document.getElementById('procRate').value = pr.rate;
+    } else {
+      document.getElementById('procName').value = '';
+      document.getElementById('procCat').value = 'General';
+      document.getElementById('procRate').value = '';
+    }
+    openModal('procModal');
+  }
+
+  function saveProcedure() {
+    const id = document.getElementById('editProcId').value;
+    const name = document.getElementById('procName').value.trim();
+    const category = document.getElementById('procCat').value.trim() || 'General';
+    const rate = Number(document.getElementById('procRate').value || 0);
+    if (!name || rate <= 0) { alert('Enter procedure name and valid Taka rate.'); return; }
+    if (id) {
+      const idx = state.procedures.findIndex(x => x.id === id);
+      state.procedures[idx] = { id, name, category, rate };
+    } else {
+      const newId = 'P-' + Date.now();
+      state.deletedIds.procedures = state.deletedIds.procedures.filter(x => x !== newId);
+      state.procedures.push({ id: newId, name, category, rate });
+    }
+    saveState(); closeModal('procModal'); renderAll(); showToast('Procedure saved');
+  }
+
+  function deleteProcedure(id) {
+    if (!state.deletedIds.procedures.includes(id)) state.deletedIds.procedures.push(id);
+    state.procedures = state.procedures.filter(x => x.id !== id);
+    saveState(); renderAll(); showToast('Procedure deleted');
+  }
+
+  function openMedModal(id = '') {
+    document.getElementById('editMedId').value = id;
+    if (id) {
+      const m = state.medicines.find(x => x.id === id);
+      document.getElementById('medBrand').value = m.brand;
+      document.getElementById('medStrength').value = m.strength;
+      document.getElementById('medGeneric').value = m.generic;
+      document.getElementById('medDose').value = m.dose;
+      document.getElementById('medDuration').value = m.duration;
+    } else {
+      document.getElementById('medBrand').value = '';
+      document.getElementById('medStrength').value = '';
+      document.getElementById('medGeneric').value = '';
+      document.getElementById('medDose').value = '1+0+1';
+      document.getElementById('medDuration').value = 'After meal · 5 days';
+    }
+    openModal('medModal');
+  }
+
+  function saveMedicine() {
+    const id = document.getElementById('editMedId').value;
+    const brand = document.getElementById('medBrand').value.trim();
+    const strength = document.getElementById('medStrength').value.trim();
+    const generic = document.getElementById('medGeneric').value.trim();
+    const dose = document.getElementById('medDose').value.trim();
+    const duration = document.getElementById('medDuration').value.trim();
+    if (!brand || !generic) { alert('Enter brand and generic name.'); return; }
+    if (id) {
+      const idx = state.medicines.findIndex(x => x.id === id);
+      state.medicines[idx] = { id, brand, strength, generic, dose, duration };
+    } else {
+      const newId = 'M-' + Date.now();
+      state.deletedIds.medicines = state.deletedIds.medicines.filter(x => x !== newId);
+      state.medicines.push({ id: newId, brand, strength, generic, dose, duration });
+    }
+    saveState(); closeModal('medModal'); renderAll(); showToast('Medicine saved');
+  }
+
+  function deleteMedicine(id) {
+    if (!state.deletedIds.medicines.includes(id)) state.deletedIds.medicines.push(id);
+    state.medicines = state.medicines.filter(x => x.id !== id);
+    saveState(); renderAll(); showToast('Medicine deleted');
+  }
+
+  function setAccountPeriod(period, btn) {
+    accountPeriod = period;
+    document.querySelectorAll('#tab-accounts .seg-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderAccounts();
+  }
+
+  function openLedgerModal(type) {
+    document.getElementById('ledgerType').value = type;
+    document.getElementById('ledgerModalTitle').textContent = type === 'income' ? 'Add Clinic Income (৳)' : 'Add Clinic Expense (৳)';
+    document.getElementById('ledgerPatientWrap').style.display = type === 'income' ? 'block' : 'none';
+    document.getElementById('ledgerDate').value = todayStr();
+    document.getElementById('ledgerSector').value = '';
+    document.getElementById('ledgerAmount').value = '';
+    openModal('ledgerModal');
+  }
+
+  function saveLedgerEntry() {
+    const type = document.getElementById('ledgerType').value;
+    const date = document.getElementById('ledgerDate').value || todayStr();
+    const sector = document.getElementById('ledgerSector').value.trim();
+    const amount = Number(document.getElementById('ledgerAmount').value || 0);
+    const pid = type === 'income' ? document.getElementById('ledgerPatientSelect').value : '';
+    if (!sector || amount <= 0) { alert('Enter sector and valid amount.'); return; }
+    let patientName = '';
+    if (pid) {
+      const p = state.patients.find(x => x.id === pid);
+      if (p) { patientName = p.name; p.totalPaid = Number(p.totalPaid || 0) + amount; }
+    }
+    const newId = 'L-' + Date.now();
+    state.deletedIds.ledger = state.deletedIds.ledger.filter(x => x !== newId);
+    state.ledger.unshift({ id: newId, type, date, patientId: pid, patientName, sector, amount });
+    saveState(); closeModal('ledgerModal'); renderAll(); showToast('Account entry recorded');
+  }
+
+  function deleteLedgerEntry(id) {
+    const entry = state.ledger.find(x => x.id === id);
+    if (!entry) return;
+    if (!confirm(`Delete "${entry.sector}" (${formatTaka(entry.amount)})?`)) return;
+    if (!state.deletedIds.ledger.includes(id)) state.deletedIds.ledger.push(id);
+    if (entry.type === 'income' && entry.patientId) {
+      const p = state.patients.find(x => x.id === entry.patientId);
+      if (p) p.totalPaid = Math.max(0, Number(p.totalPaid || 0) - Number(entry.amount || 0));
+    }
+    state.ledger = state.ledger.filter(x => x.id !== id);
+    saveState();
+    renderAll();
+    showToast('Entry deleted');
+  }
+
+  function clearFilteredLedgerEntries() {
+    const refDate = document.getElementById('accountDateInput').value || todayStr();
+    const matchEntry = (entryDate) => {
+      if (accountPeriod === 'daily') return entryDate === refDate;
+      if (accountPeriod === 'monthly') return (entryDate || '').slice(0, 7) === refDate.slice(0, 7);
+      return (entryDate || '').slice(0, 4) === refDate.slice(0, 4);
+    };
+    const toRemove = state.ledger.filter(x => matchEntry(x.date));
+    if (!toRemove.length) { showToast('No entries to delete in this view'); return; }
+    if (!confirm(`Delete all ${toRemove.length} shown income/expense entries?`)) return;
+    toRemove.forEach(entry => {
+      if (entry.id && !state.deletedIds.ledger.includes(entry.id)) state.deletedIds.ledger.push(entry.id);
+      if (entry.type === 'income' && entry.patientId) {
+        const p = state.patients.find(x => x.id === entry.patientId);
+        if (p) p.totalPaid = Math.max(0, Number(p.totalPaid || 0) - Number(entry.amount || 0));
+      }
+    });
+    const removeIds = new Set(toRemove.map(x => x.id));
+    state.ledger = state.ledger.filter(x => !removeIds.has(x.id));
+    saveState();
+    renderAll();
+    showToast('Shown entries deleted');
+  }
+
+  function renderAccounts() {
+    const refDate = document.getElementById('accountDateInput').value || todayStr();
+    const matchEntry = (entryDate) => {
+      if (accountPeriod === 'daily') return entryDate === refDate;
+      if (accountPeriod === 'monthly') return (entryDate || '').slice(0, 7) === refDate.slice(0, 7);
+      return (entryDate || '').slice(0, 4) === refDate.slice(0, 4);
+    };
+    const filtered = state.ledger.filter(x => matchEntry(x.date));
+    const incomes = filtered.filter(x => x.type === 'income');
+    const expenses = filtered.filter(x => x.type === 'expense');
+    const totalIn = incomes.reduce((s, x) => s + Number(x.amount), 0);
+    const patIn = incomes.filter(x => x.patientId).reduce((s, x) => s + Number(x.amount), 0);
+    const totalOut = expenses.reduce((s, x) => s + Number(x.amount), 0);
+
+    document.getElementById('accTotalIncome').textContent = formatTaka(totalIn);
+    document.getElementById('accIncomeSplit').textContent = `Patient: ${formatTaka(patIn)} · Other: ${formatTaka(totalIn - patIn)}`;
+    document.getElementById('accTotalExpense').textContent = formatTaka(totalOut);
+    document.getElementById('accExpenseCount').textContent = `${expenses.length} entries`;
+
+    document.getElementById('patientLedgerList').innerHTML = state.patients.length ? state.patients.map(p => {
+      const billed = Number(p.totalBilled || 0);
+      const paid = Number(p.totalPaid || 0);
+      const due = Math.max(0, billed - paid);
+      return `
+        <div class="item-row" style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <strong>${p.name}</strong> <span style="font-size:11px; color:var(--muted);">(${p.mobile})</span>
+            <div style="font-size:12px; color:var(--muted);">Total Billed: ${formatTaka(billed)} · Paid: ${formatTaka(paid)}</div>
+          </div>
+          <span class="badge ${due > 0 ? 'badge-amber' : 'badge-green'}">Due: ${formatTaka(due)}</span>
+        </div>
+      `;
+    }).join('') : '<div style="font-size:12px; color:var(--muted);">No patients recorded.</div>';
+
+    document.getElementById('ledgerEntriesList').innerHTML = filtered.length ? filtered.map(e => `
+      <div class="item-row" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+        <div>
+          <strong>${e.sector}</strong> <span class="badge ${e.type === 'income' ? 'badge-green' : 'badge-red'}">${e.type.toUpperCase()}</span>
+          <div style="font-size:11px; color:var(--muted);">${e.date} ${e.patientName ? '· ' + e.patientName : '· Non-Patient'}</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+          <strong style="color:${e.type === 'income' ? 'var(--primary)' : 'var(--danger)'};">
+            ${e.type === 'income' ? '+' : '-'}${formatTaka(e.amount)}
+          </strong>
+          <button class="btn btn-danger btn-sm" onclick="deleteLedgerEntry('${e.id}')">✕</button>
+        </div>
+      </div>
+    `).join('') : '<div style="font-size:12px; color:var(--muted);">No income or expense entries for selected period.</div>';
+  }
+
+  function mergeStates(localState, remoteState) {
+    if (!remoteState || typeof remoteState !== 'object') return normalizeState(localState);
+    const loc = normalizeState(localState);
+    const rem = normalizeState(remoteState);
+
+    const mergedDeleted = {
+      patients: Array.from(new Set([...loc.deletedIds.patients, ...rem.deletedIds.patients])),
+      procedures: Array.from(new Set([...loc.deletedIds.procedures, ...rem.deletedIds.procedures])),
+      medicines: Array.from(new Set([...loc.deletedIds.medicines, ...rem.deletedIds.medicines])),
+      ledger: Array.from(new Set([...loc.deletedIds.ledger, ...rem.deletedIds.ledger])),
+      prescriptions: Array.from(new Set([...loc.deletedIds.prescriptions, ...rem.deletedIds.prescriptions])),
+      bills: Array.from(new Set([...loc.deletedIds.bills, ...rem.deletedIds.bills]))
+    };
+
+    const locTime = Date.parse(loc.updatedAt || 0) || 0;
+    const remTime = Date.parse(rem.updatedAt || 0) || 0;
+    const preferredClinic = remTime > locTime ? rem.clinic : loc.clinic;
+
+    const merged = {
+      ...loc,
+      updatedAt: new Date(Math.max(locTime, remTime, Date.now())).toISOString(),
+      clinic: { ...loc.clinic, ...preferredClinic },
+      security: remTime > locTime && rem.security.pass ? rem.security : loc.security,
+      deletedIds: mergedDeleted,
+      sync: {
+        ...loc.sync,
+        scriptUrl: loc.sync.scriptUrl || rem.sync.scriptUrl || '',
+        googleEmail: loc.sync.googleEmail || rem.sync.googleEmail || '',
+        lastSyncedAt: new Date().toLocaleString()
+      }
+    };
+
+    const mergeById = (a = [], b = [], deletedList = []) => {
+      const deletedSet = new Set(deletedList || []);
+      const map = new Map();
+      b.forEach(item => { if (item && item.id && !deletedSet.has(item.id)) map.set(item.id, item); });
+      a.forEach(item => {
+        if (item && item.id && !deletedSet.has(item.id)) {
+          map.set(item.id, { ...(map.get(item.id) || {}), ...item });
+        }
+      });
+      return Array.from(map.values());
+    };
+
+    merged.patients = mergeById(loc.patients, rem.patients, mergedDeleted.patients);
+    merged.procedures = mergeById(loc.procedures, rem.procedures, mergedDeleted.procedures);
+    merged.medicines = mergeById(loc.medicines, rem.medicines, mergedDeleted.medicines);
+    merged.ledger = mergeById(loc.ledger, rem.ledger, mergedDeleted.ledger);
+    merged.prescriptions = mergeById(loc.prescriptions, rem.prescriptions, mergedDeleted.prescriptions);
+    merged.bills = mergeById(loc.bills, rem.bills, mergedDeleted.bills);
+    return merged;
+  }
+
+  function saveGoogleConfig() {
+    state.sync.scriptUrl = document.getElementById('setScriptUrl').value.trim();
+    state.sync.googleEmail = document.getElementById('setGoogleEmail').value.trim();
+    saveState();
+    renderAll();
+    showToast('Google Sheets Web App URL saved!');
+  }
+
+  function quickSyncOrSettings() {
+    if (state.sync.scriptUrl) syncBothWays();
+    else switchTab('settings');
+  }
+
+  async function pushToGoogleSheets() {
+    const url = (document.getElementById('setScriptUrl').value || state.sync.scriptUrl || '').trim();
+    if (!url) { alert('Please paste your Google Apps Script Web App URL in Settings first.'); switchTab('settings'); return; }
+    state.sync.scriptUrl = url;
+    saveState();
+    showToast('Syncing device data to Google Sheets...');
+    try {
+      await fetch(url, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(state)
+      });
+      state.sync.lastSyncedAt = new Date().toLocaleString();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+      showToast('Synced to Google Sheets!');
+    } catch (err) {
+      alert('Sync failed: ' + err.message);
+    }
+  }
+
+  async function pullFromGoogleSheets() {
+    const url = (document.getElementById('setScriptUrl').value || state.sync.scriptUrl || '').trim();
+    if (!url) { alert('Please paste your Google Apps Script Web App URL first.'); return; }
+    state.sync.scriptUrl = url;
+    showToast('Pulling & merging latest data from Google Sheets...');
+    try {
+      const sep = url.includes('?') ? '&' : '?';
+      const bustUrl = `${url}${sep}format=json&t=${Date.now()}`;
+      const res = await fetch(bustUrl, { cache: 'no-store' });
+      const text = await res.text();
+      let json;
+      try {
+        json = JSON.parse(text);
+      } catch (_) {
+        throw new Error('Web App did not return valid JSON. Please check Apps Script deployment.');
+      }
+      if (json.status === 'success' && json.data) {
+        state = mergeStates(state, json.data);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        renderAll();
+        showToast('Mobile & Laptop data merged & synced!');
+      } else {
+        alert(json.message || 'No backup data found in Google Sheet.');
+      }
+    } catch (err) {
+      alert('Could not fetch from Google Sheets: ' + err.message);
+    }
+  }
+
+  async function syncBothWays() {
+    await pushToGoogleSheets();
+    setTimeout(() => { pullFromGoogleSheets(); }, 1300);
+  }
+
+  function saveClinicProfile() {
+    state.clinic.name = document.getElementById('setClinicName').value.trim() || state.clinic.name;
+    state.clinic.doctor = document.getElementById('setDoctorName').value.trim() || state.clinic.doctor;
+    state.clinic.qual = document.getElementById('setDoctorQual').value.trim();
+    state.clinic.address = document.getElementById('setClinicAddress').value.trim();
+    state.clinic.visitingHours = document.getElementById('setVisitingHours').value.trim();
+    saveState(); renderAll(); showToast('Clinic header updated');
+  }
+
+  function saveSecuritySettings() {
+    const enabled = document.getElementById('setLockEnabled').checked;
+    const user = document.getElementById('setLockUser').value.trim();
+    const pass = document.getElementById('setLockPass').value;
+    const confirm = document.getElementById('setLockConfirm').value;
+    if (enabled) {
+      if (!user || pass.length < 4) { alert('Enter Email/Mobile and a password (min 4 chars).'); return; }
+      if (pass !== confirm) { alert('Password and Confirm Password do not match.'); return; }
+    }
+    state.security = { enabled, user, pass };
+    saveState(); showToast('Security lock settings saved');
+  }
+
+  function attemptUnlock() {
+    const u = document.getElementById('unlockUser').value.trim();
+    const p = document.getElementById('unlockPass').value;
+    if (u === state.security.user && p === state.security.pass) document.getElementById('lockScreen').classList.remove('open');
+    else alert('Invalid Email/Mobile or Password.');
+  }
+
+  function exportJsonBackup() {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `dental-clinic-backup-${todayStr()}.json`;
+    a.click();
+  }
+
+  function importJsonBackup(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try {
+        const parsed = JSON.parse(e.target.result);
+        state = mergeStates(state, parsed);
+        saveState(); renderAll(); showToast('Backup file restored successfully!');
+      } catch (err) { alert('Invalid JSON backup file.'); }
+    };
+    reader.readAsText(file);
+  }
+
+  function renderAll() {
+    const today = todayStr();
+    const monthPrefix = today.slice(0, 7);
+    document.getElementById('topBadge').textContent = getInitials(state.clinic.name);
+    document.getElementById('topClinicName').textContent = state.clinic.name;
+    document.getElementById('topDoctorName').textContent = state.clinic.doctor;
+    document.getElementById('dashClinicTitle').textContent = state.clinic.name;
+    document.getElementById('dashSubtitle').textContent = `${state.clinic.address} · ${state.clinic.visitingHours || today}`;
+
+    const pill = document.getElementById('syncStatusPill');
+    if (state.sync.scriptUrl) {
+      pill.textContent = '● Google Sheet Linked';
+      document.getElementById('homeSyncBtn').textContent = '⇅ Sync Now';
+      document.getElementById('homeSyncDesc').textContent = state.sync.lastSyncedAt ? `Last synced: ${state.sync.lastSyncedAt}` : 'Tap to sync Mobile & Laptop';
+    } else {
+      pill.textContent = '● Offline Local';
+      document.getElementById('homeSyncBtn').textContent = 'Link Google Sheet';
+    }
+
+    const monthlyPatients = state.patients.filter(p => (p.createdAt || '').startsWith(monthPrefix)).length;
+    const todayIncome = state.ledger.filter(l => l.type === 'income' && l.date === today).reduce((s, x) => s + Number(x.amount), 0);
+    const monthIncome = state.ledger.filter(l => l.type === 'income' && (l.date || '').startsWith(monthPrefix)).reduce((s, x) => s + Number(x.amount), 0);
+    const monthExpense = state.ledger.filter(l => l.type === 'expense' && (l.date || '').startsWith(monthPrefix)).reduce((s, x) => s + Number(x.amount), 0);
+
+    let totalDue = 0, duePatients = 0;
+    state.patients.forEach(p => {
+      const d = Math.max(0, Number(p.totalBilled || 0) - Number(p.totalPaid || 0));
+      if (d > 0) { totalDue += d; duePatients++; }
+    });
+
+    document.getElementById('statMonthlyPatients').textContent = monthlyPatients;
+    document.getElementById('statTotalPatientsFoot').textContent = `Total registered: ${state.patients.length}`;
+    document.getElementById('statTodayIncome').textContent = formatTaka(todayIncome);
+    document.getElementById('statTodayDate').textContent = `Collected on ${today}`;
+    document.getElementById('statMonthIncome').textContent = formatTaka(monthIncome);
+    document.getElementById('statMonthNet').textContent = `Expenses: ${formatTaka(monthExpense)} · Net: ${formatTaka(monthIncome - monthExpense)}`;
+    document.getElementById('statTotalDue').textContent = formatTaka(totalDue);
+    document.getElementById('statDueCount').textContent = `${duePatients} patients with balance`;
+
+    const upcoming = state.patients.filter(p => p.nextAppointment);
+    document.getElementById('upcomingCountText').textContent = `${upcoming.length} scheduled visits ahead`;
+    document.getElementById('upcomingList').innerHTML = upcoming.length ? upcoming.map(p => {
+      const due = Math.max(0, Number(p.totalBilled || 0) - Number(p.totalPaid || 0));
+      return `
+        <div class="item-row">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <strong>${p.name}</strong> <span class="badge badge-gray">${p.id}</span>
+              ${p.nextAppointment === today ? '<span class="badge badge-green">Today</span>' : ''}
+            </div>
+            ${due > 0 ? `<span style="font-size:12px; font-weight:700; color:var(--warning);">Due ${formatTaka(due)}</span>` : ''}
+          </div>
+          <div style="font-size:12px; color:var(--muted); margin:3px 0;">${p.mobile} · ${p.age}y ${p.gender}</div>
+          <div style="font-size:13px; margin-bottom:4px;">${p.complaint || 'Scheduled Dental Visit'}</div>
+          <div style="font-size:12px; color:var(--primary); font-weight:600; margin-bottom:8px;">🕒 ${p.nextAppointment} · ${p.appointmentTime || '17:30'}</div>
+          <div style="display:flex; gap:6px; margin-bottom:6px;">
+            <button class="btn btn-outline btn-sm" style="flex:1;" onclick="goToRxOrBill('${p.id}','rx')">Write Rx</button>
+            <button class="btn btn-outline btn-sm" style="flex:1;" onclick="goToRxOrBill('${p.id}','bill')">Bill / Receipt</button>
+            <button class="btn btn-outline btn-sm" onclick="markVisitDone('${p.id}')">Done</button>
+          </div>
+          <button class="btn btn-primary btn-full btn-sm" onclick="sendWhatsAppReminder('${p.id}')">Send WhatsApp Reminder</button>
+        </div>
+      `;
+    }).join('') : '<div style="color:var(--muted); font-size:13px;">No upcoming appointments scheduled.</div>';
+
+    const opts = state.patients.map(p => `<option value="${p.id}">${p.name} · ${p.mobile} (${p.id})</option>`).join('');
+    document.getElementById('activePatientSelect').innerHTML = opts;
+    document.getElementById('ledgerPatientSelect').innerHTML = '<option value="">-- Non-Patient / General Income --</option>' + opts;
+    document.getElementById('billProcSelect').innerHTML = state.procedures.map(pr => `<option value="${pr.id}">${pr.name} — ${formatTaka(pr.rate)}</option>`).join('');
+
+    document.getElementById('catalogProcList').innerHTML = state.procedures.map(pr => `
+      <div class="item-row" style="display:flex; justify-content:space-between; align-items:center;">
+        <div><strong>${pr.name}</strong><div style="font-size:12px; color:var(--muted);">${pr.category}</div></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <strong style="color:var(--primary);">${formatTaka(pr.rate)}</strong>
+          <button class="btn btn-outline btn-sm" onclick="openProcModal('${pr.id}')">Edit</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteProcedure('${pr.id}')">✕</button>
+        </div>
+      </div>
+    `).join('');
+
+    document.getElementById('catalogMedList').innerHTML = state.medicines.map(m => `
+      <div class="item-row" style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <strong style="color:var(--primary);">${m.brand} ${m.strength}</strong> <strong>(${m.generic})</strong>
+          <div style="font-size:12px; color:var(--muted);">Default: ${m.dose} · ${m.duration}</div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-outline btn-sm" onclick="openMedModal('${m.id}')">Edit</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteMedicine('${m.id}')">✕</button>
+        </div>
+      </div>
+    `).join('');
+
+    document.getElementById('setScriptUrl').value = state.sync.scriptUrl || '';
+    document.getElementById('setGoogleEmail').value = state.sync.googleEmail || '';
+    document.getElementById('lastSyncInfo').textContent = state.sync.lastSyncedAt ? `Last synced: ${state.sync.lastSyncedAt}` : 'Not synced yet.';
+    document.getElementById('setClinicName').value = state.clinic.name;
+    document.getElementById('setDoctorName').value = state.clinic.doctor;
+    document.getElementById('setDoctorQual').value = state.clinic.qual;
+    document.getElementById('setClinicAddress').value = state.clinic.address;
+    document.getElementById('setVisitingHours').value = state.clinic.visitingHours || '';
+    document.getElementById('setLockEnabled').checked = !!state.security.enabled;
+    document.getElementById('setLockUser').value = state.security.user || '';
+    document.getElementById('setLockPass').value = state.security.pass || '';
+    document.getElementById('setLockConfirm').value = state.security.pass || '';
+
+    renderPatients();
+    renderRxMedPicker();
+    renderSelectedRxMeds();
+    renderRxPreview();
+    renderBillItems();
+    renderBillPreview();
+    renderAccounts();
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('rxDate').value = todayStr();
+    document.getElementById('accountDateInput').value = todayStr();
+    if (state.security && state.security.enabled && state.security.pass) {
+      document.getElementById('lockClinicName').textContent = state.clinic.name;
+      document.getElementById('lockBadge').textContent = getInitials(state.clinic.name);
+      document.getElementById('lockScreen').classList.add('open');
+    }
+    renderAll();
+    onSelectActivePatient();
+  });
+</script>
+</body>
+</html>
