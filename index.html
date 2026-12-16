@@ -463,10 +463,17 @@
     .tab-section { display: none; }
     .tab-section.active { display: block; }
 
+    @page { size: A4; margin: 9mm; }
     @media print {
-      body * { visibility: hidden; }
-      #printArea, #printArea * { visibility: visible; }
-      #printArea { position: fixed; left: 0; top: 0; width: 100%; padding: 14px !important; }
+      html, body { width: 100% !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; background: #fff !important; }
+      body * { visibility: hidden !important; }
+      #printArea, #printArea * { visibility: visible !important; }
+      #printArea { display:block !important; position:absolute !important; left:0 !important; top:0 !important; width:100% !important; max-width:none !important; margin:0 !important; padding:0 !important; color:#111 !important; background:#fff !important; font-family:Arial,sans-serif !important; font-size:10.5pt !important; }
+      #printArea .voucher-head, #printArea table, #printArea .rx-print-body, #printArea .rx-signature { break-inside:avoid !important; page-break-inside:avoid !important; }
+      #printArea .voucher-head { margin-bottom:7mm !important; }
+      #printArea table { width:100% !important; }
+      #printArea * { box-shadow:none !important; }
+      .bottom-nav, .topbar, .modal-backdrop, #toast { display:none !important; }
     }
   </style>
 </head>
@@ -608,11 +615,11 @@
             <div class="form-group"><label>Rx Date</label><input type="date" id="rxDate" /></div>
             <div class="form-group"><label>Next Appointment</label><input type="date" id="rxNextDate" /></div>
           </div>
-          <div class="form-group"><label>Chief Complaint (C/C)</label><input type="text" id="rxCC" /></div>
-          <div class="form-group"><label>On Examination (O/E)</label><input type="text" id="rxOE" placeholder="e.g. Deep caries LR6, TTP (+)" /></div>
+          <div class="form-group"><label>Chief Complaint (C/C)</label><select aria-label="Common chief complaints" onchange="setDropdownValue('rxCC',this.value)"><option value="">-- Select common complaint --</option><option>Toothache / Dental pain</option><option>Sensitivity to hot and cold</option><option>Pain on biting</option><option>Swelling of gum / face</option><option>Bleeding gums</option><option>Bad breath</option><option>Food lodgement</option><option>Mobile tooth</option><option>Missing tooth</option><option>Broken / fractured tooth</option><option>Routine check-up</option></select><input type="text" id="rxCC" list="ccOptions" placeholder="Select or type complaint" /><datalist id="ccOptions"><option value="Toothache / Dental pain"><option value="Sensitivity to hot and cold"><option value="Pain on biting"><option value="Swelling of gum / face"><option value="Bleeding gums"><option value="Bad breath"><option value="Food lodgement"><option value="Mobile tooth"><option value="Missing tooth"><option value="Broken / fractured tooth"><option value="Routine check-up"></datalist></div>
+          <div class="form-group"><label>On Examination (O/E)</label><select aria-label="Common clinical findings" onchange="setDropdownValue('rxOE',this.value)"><option value="">-- Select clinical finding --</option><option>Deep caries</option><option>Deep caries, TTP (+)</option><option>Percussion tenderness (+)</option><option>Mobility Grade I</option><option>Mobility Grade II</option><option>Gingival inflammation</option><option>Bleeding on probing</option><option>Sinus tract present</option><option>Missing tooth</option><option>Fractured restoration</option></select><input type="text" id="rxOE" list="oeOptions" placeholder="Select or type clinical findings" /><datalist id="oeOptions"><option value="Deep caries"><option value="Deep caries, TTP (+)"><option value="Percussion tenderness (+)"><option value="Mobility Grade I"><option value="Mobility Grade II"><option value="Gingival inflammation"><option value="Bleeding on probing"><option value="Sinus tract present"><option value="Missing tooth"><option value="Fractured restoration"></datalist></div>
           <div class="row-2">
-            <div class="form-group"><label>Diagnosis (Dx)</label><input type="text" id="rxDx" placeholder="e.g. Acute Irreversible Pulpitis" /></div>
-            <div class="form-group"><label>Investigations (Ix)</label><input type="text" id="rxIx" placeholder="e.g. RVG LR6 / OPG" /></div>
+            <div class="form-group"><label>Diagnosis (Dx)</label><select aria-label="Common diagnoses" onchange="setDropdownValue('rxDx',this.value)"><option value="">-- Select diagnosis --</option><option>Reversible pulpitis</option><option>Symptomatic irreversible pulpitis</option><option>Asymptomatic irreversible pulpitis</option><option>Pulp necrosis</option><option>Symptomatic apical periodontitis</option><option>Acute apical abscess</option><option>Chronic apical periodontitis</option><option>Dental caries</option><option>Chronic periodontitis</option><option>Gingivitis</option></select><input type="text" id="rxDx" list="dxOptions" placeholder="Select or type diagnosis" /><datalist id="dxOptions"><option value="Reversible pulpitis"><option value="Symptomatic irreversible pulpitis"><option value="Asymptomatic irreversible pulpitis"><option value="Pulp necrosis"><option value="Symptomatic apical periodontitis"><option value="Acute apical abscess"><option value="Chronic apical periodontitis"><option value="Dental caries"><option value="Chronic periodontitis"><option value="Gingivitis"></datalist></div>
+            <div class="form-group"><label>Investigations (Ix)</label><input type="text" id="rxIx" list="ixOptions" placeholder="Select or type investigation" /><datalist id="ixOptions"><option value="RVG / IOPA"><option value="OPG"><option value="CBCT"><option value="Pulp vitality test"><option value="Percussion and palpation test"><option value="Periodontal probing"></datalist></div>
           </div>
 
           <div class="form-group">
@@ -653,7 +660,7 @@
           <div class="form-group">
             <label>Add Dental Procedure from Catalog</label>
             <div style="display:flex; gap:8px;">
-              <select id="billProcSelect"></select>
+              <select id="billProcSelect"><option value="">-- Select dental procedure --</option></select>
               <button class="btn btn-soft" onclick="addProcedureToBill()">+ Add</button>
             </div>
           </div>
@@ -892,7 +899,7 @@
         <div class="form-group"><label>Occupation</label><input type="text" id="pOccupation" /></div>
       </div>
       <div class="form-group"><label>Address</label><input type="text" id="pAddress" /></div>
-      <div class="form-group"><label>Chief Complaint *</label><input type="text" id="pComplaint" /></div>
+      <div class="form-group"><label>Chief Complaint *</label><select aria-label="Common patient complaints" onchange="setDropdownValue('pComplaint',this.value)"><option value="">-- Select common complaint --</option><option>Toothache / Dental pain</option><option>Sensitivity to hot and cold</option><option>Pain on biting</option><option>Swelling of gum / face</option><option>Bleeding gums</option><option>Bad breath</option><option>Food lodgement</option><option>Mobile tooth</option><option>Missing tooth</option><option>Broken / fractured tooth</option><option>Routine check-up</option></select><input type="text" id="pComplaint" list="patientCcOptions" placeholder="Select or type patient complaint" /><datalist id="patientCcOptions"><option value="Toothache / Dental pain"><option value="Sensitivity to hot and cold"><option value="Pain on biting"><option value="Swelling of gum / face"><option value="Bleeding gums"><option value="Bad breath"><option value="Food lodgement"><option value="Mobile tooth"><option value="Missing tooth"><option value="Broken / fractured tooth"><option value="Routine check-up"></datalist></div>
       <div class="row-2">
         <div class="form-group"><label>Appointment Date</label><input type="date" id="pAppDate" /></div>
         <div class="form-group"><label>Appointment Time</label><input type="time" id="pAppTime" value="17:30" /></div>
@@ -1046,6 +1053,7 @@
   let accountPeriod = 'daily';
   let currentRxMeds = [];
   let currentBillItems = [];
+  let currentBillSaved = false;
 
   let autoSyncTimer = null;
   function saveState(skipAutoPush = false) {
@@ -1348,6 +1356,8 @@ Welcome from ${state.clinic.name}. You have a dental appointment scheduled on ${
     renderRxPreview();
   }
 
+  function setDropdownValue(targetId, value) { const field=document.getElementById(targetId); if(field){ field.value=value || ''; field.dispatchEvent(new Event('input',{bubbles:true})); } if(targetId.startsWith('rx')) renderRxPreview(); }
+
   function renderRxPreview() {
     const pid = document.getElementById('activePatientSelect').value;
     const p = state.patients.find(x => x.id === pid) || { name: 'Select Patient', age: '-', gender: '-', mobile: '-', id: '-' };
@@ -1391,6 +1401,13 @@ Welcome from ${state.clinic.name}. You have a dental appointment scheduled on ${
           ${nextDate ? `<div style="margin-top:6px; font-weight:700; color:var(--primary);">Next Visit: ${nextDate}</div>` : ''}
         </div>
       </div>
+      <div class="rx-signature" style="display:flex;justify-content:flex-end;margin-top:24px;padding-top:10px;break-inside:avoid;page-break-inside:avoid;">
+        <div style="width:190px;text-align:center;font-size:11px;color:#111;">
+          <div style="border-top:1px solid #111;padding-top:5px;font-weight:700;">${state.clinic.doctor || 'Authorized Signature'}</div>
+          <div>${state.clinic.qual || 'Dental Care Provider'}</div>
+          <div style="font-size:10px;color:#555;margin-top:2px;">Signature &amp; Seal</div>
+        </div>
+      </div>
     `;
   }
 
@@ -1416,18 +1433,21 @@ Welcome from ${state.clinic.name}. You have a dental appointment scheduled on ${
     const proc = state.procedures.find(x => x.id === procId);
     if (!proc) return;
     currentBillItems.push({ name: proc.name, rate: Number(proc.rate) });
+    currentBillSaved = false;
     renderBillItems();
     renderBillPreview();
   }
 
   function removeBillItem(idx) {
     currentBillItems.splice(idx, 1);
+    currentBillSaved = false;
     renderBillItems();
     renderBillPreview();
   }
 
   function resetBillForm() {
     currentBillItems = [];
+    currentBillSaved = false;
     document.getElementById('billDiscount').value = 0;
     document.getElementById('billPaid').value = 0;
     renderBillItems();
@@ -1509,11 +1529,12 @@ Welcome from ${state.clinic.name}. You have a dental appointment scheduled on ${
   function saveTreatmentBill() {
     const pid = document.getElementById('activePatientSelect').value;
     const p = state.patients.find(x => x.id === pid);
-    if (!p || !currentBillItems.length) { alert('Please select a patient and add at least one dental procedure.'); return; }
-    const { net, paid } = getBillTotals();
+    if (!p || !currentBillItems.length) { alert('প্রথমে রোগী নির্বাচন করুন এবং Catalog থেকে Add বাটনে অন্তত একটি Procedure যোগ করুন।'); return; }
+    if (currentBillSaved) { alert('এই Bill ইতিমধ্যে Save হয়েছে। নতুন Bill করতে Reset Bill চাপুন।'); return; }
+    const { net, paid, subtotal, discount, due } = getBillTotals();
     p.totalBilled = Number(p.totalBilled || 0) + net;
     p.totalPaid = Number(p.totalPaid || 0) + paid;
-    state.bills.unshift({ id: 'BILL-' + Date.now(), patientId: p.id, date: todayStr(), net, paid });
+    state.bills.unshift({ id: 'BILL-' + Date.now(), patientId: p.id, patientName:p.name, date: todayStr(), items: currentBillItems.map(x=>({...x})), subtotal, discount, net, paid, due, method:document.getElementById('billMethod').value });
     if (paid > 0) {
       state.ledger.unshift({
         id: 'L-' + Date.now(), type: 'income', date: todayStr(),
@@ -1521,10 +1542,11 @@ Welcome from ${state.clinic.name}. You have a dental appointment scheduled on ${
         sector: currentBillItems.map(x => x.name).join(', '), amount: paid
       });
     }
+    currentBillSaved = true;
     saveState();
-    resetBillForm();
+    renderBillPreview();
     renderAll();
-    showToast('Treatment bill saved & synced to accounts!');
+    showToast('Bill saved. Receipt preview is ready to print.');
   }
 
   function printVoucher(type) {
@@ -1534,8 +1556,9 @@ Welcome from ${state.clinic.name}. You have a dental appointment scheduled on ${
     const area = document.getElementById('printArea');
     area.innerHTML = html;
     area.style.display = 'block';
-    window.print();
-    area.style.display = 'none';
+    const cleanup = () => { area.style.display = 'none'; area.innerHTML = ''; window.removeEventListener('afterprint', cleanup); };
+    window.addEventListener('afterprint', cleanup, { once: true });
+    requestAnimationFrame(() => window.print());
   }
 
   function switchCatalogSub(sub) {
