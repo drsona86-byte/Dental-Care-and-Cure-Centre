@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Dental Care &amp; Cure Center — V6.3 Clinical Catalog & Dental Update</title>
+  <title>Dental Care &amp; Cure Center — V6.3.1 Login Fix</title>
   <meta name="theme-color" content="#047857" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -431,6 +431,15 @@
       margin-bottom: 6px;
     }
 
+    .password-wrap{position:relative;display:flex;align-items:center}
+    .password-wrap input{padding-right:48px}
+    .password-toggle{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:9px;background:transparent;color:var(--muted);display:grid;place-items:center;cursor:pointer}
+    .password-toggle svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .password-toggle:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+    .login-error{display:none;margin:0 0 10px;padding:9px 11px;border-radius:10px;background:var(--danger-bg);color:var(--danger);font-size:12px;line-height:1.45}
+    .login-help{font-size:11px;line-height:1.5;color:var(--muted);text-align:center;margin:12px 4px 0}
+    .lock-overlay .card{box-shadow:0 12px 40px rgba(15,23,42,.10)}
+
     .lock-overlay {
       position: fixed;
       inset: 0;
@@ -492,9 +501,16 @@
       </div>
       <div class="form-group">
         <label>Password</label>
-        <input type="password" id="unlockPass" placeholder="Enter password" />
+        <div class="password-wrap">
+          <input type="password" id="unlockPass" placeholder="Enter password" autocomplete="current-password" onkeydown="if(event.key==='Enter')attemptUnlock()" />
+          <button class="password-toggle" type="button" aria-label="Show password" title="Show password" onclick="togglePasswordVisibility('unlockPass',this)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
       </div>
+      <div id="loginError" class="login-error" role="alert" aria-live="polite"></div>
       <button class="btn btn-primary btn-full" onclick="attemptUnlock()">Unlock Clinic Ledger</button>
+      <p class="login-help">Login হচ্ছে না? একই ব্রাউজার ও একই ওয়েবসাইট ঠিকানা ব্যবহার করুন। Password ভুলে গেলে আগের JSON Backup দিয়ে ডেটা Restore করতে হবে; অ্যাপ নিজে থেকে Password উদ্ধার করতে পারে না।</p>
     </div>
   </div>
 
@@ -833,8 +849,8 @@
           <input type="checkbox" id="setLockEnabled" style="width:20px; height:20px;" />
         </div>
         <div class="form-group"><label>Email or Mobile Number</label><input type="text" id="setLockUser" placeholder="doctor@clinic.com or 017XXXXXXXX" /></div>
-        <div class="form-group"><label>Password</label><input type="password" id="setLockPass" placeholder="Min 4 characters" /></div>
-        <div class="form-group"><label>Confirm Password</label><input type="password" id="setLockConfirm" placeholder="Re-enter password" /></div>
+        <div class="form-group"><label>Password</label><div class="password-wrap"><input type="password" id="setLockPass" placeholder="Min 4 characters" /><button class="password-toggle" type="button" onclick="togglePasswordVisibility('setLockPass',this)" aria-label="Show password"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+        <div class="form-group"><label>Confirm Password</label><div class="password-wrap"><input type="password" id="setLockConfirm" placeholder="Re-enter password" /><button class="password-toggle" type="button" onclick="togglePasswordVisibility('setLockConfirm',this)" aria-label="Show password"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
         <button class="btn btn-dark btn-full" onclick="saveSecuritySettings()">Save Security Settings</button>
       </div>
 
@@ -2087,11 +2103,45 @@ Welcome from ${state.clinic.name}. You have a dental appointment scheduled on ${
     saveState(); showToast('Security lock settings saved');
   }
 
+  function normalizeLoginId(value) {
+    const raw = String(value || '').trim();
+    if (raw.includes('@')) return raw.toLowerCase();
+    let digits = raw.replace(/[^0-9]/g, '');
+    if (digits.startsWith('00880')) digits = digits.slice(2);
+    if (digits.startsWith('880')) digits = digits.slice(3);
+    if (digits.length === 10 && digits.startsWith('1')) digits = '0' + digits;
+    return digits || raw.toLowerCase();
+  }
+
+  function togglePasswordVisibility(inputId, button) {
+    const input = document.getElementById(inputId);
+    if (!input) return;
+    const reveal = input.type === 'password';
+    input.type = reveal ? 'text' : 'password';
+    button.setAttribute('aria-label', reveal ? 'Hide password' : 'Show password');
+    button.setAttribute('title', reveal ? 'Hide password' : 'Show password');
+    button.innerHTML = reveal
+      ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a15.8 15.8 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.1 0 2.1-.2 3-.5"/></svg>'
+      : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+  }
+
   function attemptUnlock() {
-    const u = document.getElementById('unlockUser').value.trim();
-    const p = document.getElementById('unlockPass').value;
-    if (u === state.security.user && p === state.security.pass) document.getElementById('lockScreen').classList.remove('open');
-    else alert('Invalid Email/Mobile or Password.');
+    const enteredUser = document.getElementById('unlockUser').value;
+    const enteredPass = document.getElementById('unlockPass').value;
+    const errorBox = document.getElementById('loginError');
+    const saved = state.security || { user: '', pass: '', enabled: false };
+    const userMatches = normalizeLoginId(enteredUser) === normalizeLoginId(saved.user);
+    const passMatches = enteredPass === String(saved.pass || '');
+    if (saved.enabled && saved.pass && userMatches && passMatches) {
+      document.getElementById('lockScreen').classList.remove('open');
+      errorBox.style.display = 'none'; errorBox.textContent = '';
+      document.getElementById('unlockPass').value = '';
+      return;
+    }
+    errorBox.textContent = !saved.enabled || !saved.pass
+      ? 'এই ব্রাউজারে Clinic Lock সেট করা নেই বা সংরক্ষিত Login তথ্য পাওয়া যায়নি। আগে যে ব্রাউজার/ওয়েবসাইটে Lock সেট করেছিলেন সেটি ব্যবহার করুন।'
+      : 'Email/Mobile অথবা Password মিলছে না। মোবাইল নম্বর 01XXXXXXXXX বা +8801XXXXXXXXX—দুইভাবেই চেষ্টা করুন।';
+    errorBox.style.display = 'block';
   }
 
   function exportJsonBackup() {
