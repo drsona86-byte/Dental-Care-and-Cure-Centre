@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Dental Care &amp; Cure Center — Patient &amp; Clinic Management</title>
+  <title>Dental Care &amp; Cure Center — V6 Professional</title>
   <meta name="theme-color" content="#047857" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,12 +28,27 @@
       --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
     }
 
+
+    .theme-presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .theme-swatch{display:flex;align-items:center;gap:8px;justify-content:flex-start;padding:9px 10px;border:1px solid var(--border);border-radius:11px;background:var(--card);font-size:12px;font-weight:700;color:var(--text)}
+    .theme-swatch span{width:19px;height:19px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 1px #00000012}
+    .theme-swatch.active{border:2px solid var(--primary);background:var(--primary-light)}
+    .theme-preview-row{display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:11px;background:var(--primary-light);color:var(--primary);font-size:12px;margin:8px 0 12px}
+    .theme-preview-dot{width:22px;height:22px;border-radius:50%;background:var(--primary);border:3px solid var(--card);box-shadow:0 0 0 1px var(--primary)}
+    body.theme-dark{--bg:#111827;--card:#1f2937;--text:#f3f4f6;--muted:#aab5c4;--border:#374151;--primary-light:#173b39;--primary-border:#25645c;--warning-bg:#422f16;--danger-bg:#451f26;background:linear-gradient(180deg,#142b2b 0%,var(--bg) 230px)}
+    body.theme-dark .topbar{background:rgba(31,41,55,.95)}
+    body.theme-dark .modal-sheet{background:var(--card);color:var(--text)}
+    body.theme-dark input,body.theme-dark select,body.theme-dark textarea{background:#111827;color:var(--text);border-color:var(--border)}
+    body.theme-dark .btn-outline{background:transparent;color:var(--text);border-color:var(--border)}
+    body.theme-dark .seg-btn{color:var(--text)}
+    @media(min-width:480px){.theme-presets{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
       font-family: "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(180deg, #e6f4ef 0%, var(--bg) 220px);
+      background: linear-gradient(180deg, var(--primary-light) 0%, var(--bg) 220px);
       background-attachment: fixed;
       color: var(--text);
       padding-bottom: 88px;
@@ -750,10 +765,28 @@
       <div class="page-title">Clinic Settings &amp; Sync</div>
       <div class="page-sub">Clinic branding, Google Sheets cross-device sync, security lock &amp; backup restore</div>
 
+      <div class="card" id="themeSettingsCard">
+        <div style="font-weight:800; font-size:16px; margin-bottom:5px;">Theme Customization</div>
+        <div style="font-size:12px; color:var(--muted); margin-bottom:12px;">অ্যাপের মূল রং নিজের পছন্দমতো পরিবর্তন করুন। পরিবর্তন সঙ্গে সঙ্গে পুরো অ্যাপে দেখা যাবে এবং সেভ থাকবে।</div>
+        <div class="form-group"><label>Choose a Theme</label><div class="theme-presets">
+          <button type="button" class="theme-swatch" data-theme="teal" onclick="chooseTheme('teal')"><span style="background:#087f73"></span>Teal Green</button>
+          <button type="button" class="theme-swatch" data-theme="blue" onclick="chooseTheme('blue')"><span style="background:#2563eb"></span>Ocean Blue</button>
+          <button type="button" class="theme-swatch" data-theme="purple" onclick="chooseTheme('purple')"><span style="background:#7c3aed"></span>Royal Purple</button>
+          <button type="button" class="theme-swatch" data-theme="rose" onclick="chooseTheme('rose')"><span style="background:#e11d48"></span>Rose</button>
+          <button type="button" class="theme-swatch" data-theme="slate" onclick="chooseTheme('slate')"><span style="background:#475569"></span>Slate</button>
+        </div></div>
+        <div class="form-group" style="display:flex;align-items:center;justify-content:space-between;gap:12px;"><div><label style="margin:0;">Custom Accent Color</label><div style="font-size:11px;color:var(--muted);">নিজের পছন্দের রং বেছে নিন</div></div><input id="customThemeColor" type="color" value="#087f73" aria-label="Custom theme color" onchange="setCustomTheme(this.value)" style="width:58px;height:42px;padding:3px;border-radius:10px;" /></div>
+        <div class="form-group" style="display:flex;align-items:center;justify-content:space-between;gap:12px;"><div><label style="margin:0;">Appearance</label><div style="font-size:11px;color:var(--muted);">Light / Dark mode</div></div><select id="themeMode" onchange="setThemeMode(this.value)" style="max-width:145px;"><option value="light">Light</option><option value="dark">Dark</option></select></div>
+        <div class="theme-preview-row"><span>Live Preview</span><span class="theme-preview-dot"></span><b id="themeHexLabel">#087F73</b></div>
+        <button class="btn btn-outline btn-full btn-sm" type="button" onclick="resetTheme()">Reset Default Theme</button>
+      </div>
       <div class="card">
-        <div style="font-weight:800; font-size:16px; margin-bottom:4px;">Google Sheets Sync (Mobile + Laptop)</div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
+          <div style="font-weight:800; font-size:16px;">Google Sheets Sync (Mobile + Laptop)</div>
+          <span class="badge badge-gray" id="syncEngineBadge">Ready</span>
+        </div>
         <div style="font-size:12px; color:var(--muted); margin-bottom:12px; line-height:1.45;">
-          Deploy Apps Script as <strong>Web App</strong> (Execute as: <strong>Me</strong>, Who has access: <strong>Anyone</strong>) and paste the <code>/exec</code> URL below.
+          Apps Script-এ <code>Code.gs</code> পেস্ট করে <strong>Deploy → New deployment → Web app</strong> দিন (<strong>Execute as: Me</strong>, <strong>Who has access: Anyone</strong>) এবং <code>/exec</code> লিংকটি নিচে দিন।
         </div>
         <div class="form-group">
           <label>Google Apps Script Web App URL (/exec)</label>
@@ -765,13 +798,14 @@
         </div>
         <div class="row-2" style="margin-bottom:8px;">
           <button class="btn btn-primary" onclick="saveGoogleConfig()">Save Link</button>
-          <button class="btn btn-soft" onclick="pushToGoogleSheets()">↑ Sync to Sheet</button>
+          <button class="btn btn-soft" onclick="pushToGoogleSheets()">↑ Push to Sheet</button>
         </div>
-        <div class="row-2">
+        <div class="row-2" style="margin-bottom:8px;">
           <button class="btn btn-outline btn-sm" onclick="pullFromGoogleSheets()">↓ Pull from Sheet</button>
-          <button class="btn btn-soft btn-sm" onclick="syncBothWays()">⇅ Sync Both Devices</button>
+          <button class="btn btn-soft btn-sm" onclick="syncBothWays()">⇅ Sync Mobile &amp; PC</button>
         </div>
-        <div id="lastSyncInfo" style="font-size:11px; color:var(--muted); margin-top:8px;">Not synced yet.</div>
+        <button class="btn btn-outline btn-full btn-sm" onclick="testGoogleConnection()">Test Sheet Connection</button>
+        <div id="lastSyncInfo" style="font-size:11.5px; color:var(--muted); margin-top:8px; line-height:1.45;">Not synced yet.</div>
       </div>
 
       <div class="card">
@@ -922,7 +956,8 @@
   </div>
 
 <script>
-  const STORAGE_KEY = 'dental_pm_bd_en_v5';
+  const STORAGE_KEY = 'dental_pm_bd_en_v6';
+  const LEGACY_STORAGE_KEYS = ['dental_pm_bd_en_v5', 'dental_pm_bd_en_v4'];
   const todayStr = () => new Date().toISOString().split('T')[0];
 
   const defaultState = {
@@ -931,10 +966,11 @@
       name: 'Dental Care & Cure Center',
       doctor: 'Md. Sahab Uddin',
       qual: 'Diploma in Dental Technology (BTEB) · RVG & Digital Dental Care',
-      address: 'Shiromoni Bazar, Khan Jahan Ali, Khulna · Tel: 01700-000000',
+      address: 'Shiromoni Bazar, Khan Jahan Ali, Khulna',
       visitingHours: 'Sat - Thu: 4:00 PM - 9:00 PM'
     },
     sync: { scriptUrl: '', googleEmail: '', lastSyncedAt: '' },
+    theme: { preset: 'teal', primary: '#087f73', mode: 'light' },
     security: { enabled: false, user: '', pass: '' },
     deletedIds: {
       patients: [],
@@ -944,22 +980,7 @@
       prescriptions: [],
       bills: []
     },
-    patients: [
-      {
-        id: 'DC-1001', name: 'Md. Rafiqul Islam', mobile: '01715884422', age: 38,
-        gender: 'Male', occupation: 'Banker', address: 'Shiromoni, Khulna',
-        complaint: 'Severe throbbing pain in lower right molar (LR6)',
-        nextAppointment: todayStr(), appointmentTime: '17:30',
-        totalBilled: 7500, totalPaid: 4500, createdAt: todayStr()
-      },
-      {
-        id: 'DC-1002', name: 'Nusrat Jahan', mobile: '01819334455', age: 27,
-        gender: 'Female', occupation: 'Lecturer', address: 'Khulna',
-        complaint: 'Bleeding gums and stains on lower anterior teeth',
-        nextAppointment: todayStr(), appointmentTime: '18:30',
-        totalBilled: 1500, totalPaid: 1500, createdAt: todayStr()
-      }
-    ],
+    patients: [],
     procedures: [
       { id: 'P1', name: 'Consultation & Oral Examination', category: 'Consultation', rate: 500 },
       { id: 'P2', name: 'Digital Dental X-Ray (RVG)', category: 'Radiology', rate: 400 },
@@ -978,11 +999,7 @@
     ],
     prescriptions: [],
     bills: [],
-    ledger: [
-      { id: 'L1', type: 'income', date: todayStr(), patientId: 'DC-1001', patientName: 'Md. Rafiqul Islam', sector: 'RCT Advance Payment', amount: 3000 },
-      { id: 'L2', type: 'income', date: todayStr(), patientId: 'DC-1002', patientName: 'Nusrat Jahan', sector: 'Ultrasonic Scaling', amount: 1500 },
-      { id: 'L3', type: 'expense', date: todayStr(), patientId: '', patientName: '', sector: 'Dental Composite & Gloves Supply', amount: 1800 }
-    ]
+    ledger: []
   };
 
   function normalizeState(raw) {
@@ -991,6 +1008,7 @@
       ...(raw || {}),
       clinic: { ...defaultState.clinic, ...((raw && raw.clinic) || {}) },
       sync: { ...defaultState.sync, ...((raw && raw.sync) || {}) },
+      theme: { ...defaultState.theme, ...((raw && raw.theme) || {}) },
       security: { ...defaultState.security, ...((raw && raw.security) || {}) },
       deletedIds: {
         patients: Array.isArray(raw && raw.deletedIds && raw.deletedIds.patients) ? raw.deletedIds.patients : [],
@@ -1010,16 +1028,51 @@
     return merged;
   }
 
-  let state = normalizeState(JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || defaultState);
+  function loadInitialState() {
+    const currentRaw = localStorage.getItem(STORAGE_KEY);
+    if (currentRaw) return normalizeState(JSON.parse(currentRaw));
+    for (const k of LEGACY_STORAGE_KEYS) {
+      const legacyRaw = localStorage.getItem(k);
+      if (legacyRaw) {
+        const migrated = normalizeState(JSON.parse(legacyRaw));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+        return migrated;
+      }
+    }
+    return normalizeState(defaultState);
+  }
+  let state = loadInitialState();
   let patientFilter = 'all';
   let accountPeriod = 'daily';
   let currentRxMeds = [];
   let currentBillItems = [];
 
-  function saveState() {
+  let autoSyncTimer = null;
+  function saveState(skipAutoPush = false) {
     state.updatedAt = new Date().toISOString();
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    if (!skipAutoPush && state.sync && state.sync.scriptUrl) {
+      clearTimeout(autoSyncTimer);
+      autoSyncTimer = setTimeout(() => {
+        pushToGoogleSheets(true);
+      }, 1500);
+    }
   }
+
+  const THEME_PRESETS = { teal:'#087f73', blue:'#2563eb', purple:'#7c3aed', rose:'#e11d48', slate:'#475569' };
+  function hexRgb(hex) { const h=String(hex||'#087f73').replace('#',''); const full=h.length===3?h.split('').map(c=>c+c).join(''):h; const n=parseInt(full,16); return {r:(n>>16)&255,g:(n>>8)&255,b:n&255}; }
+  function shade(hex,amount) { const c=hexRgb(hex),f=v=>Math.max(0,Math.min(255,Math.round(v*(1-amount)))); return '#'+[f(c.r),f(c.g),f(c.b)].map(v=>v.toString(16).padStart(2,'0')).join(''); }
+  function tint(hex,ratio=.92) { const c=hexRgb(hex),f=v=>Math.round(v+(255-v)*ratio); return '#'+[f(c.r),f(c.g),f(c.b)].map(v=>v.toString(16).padStart(2,'0')).join(''); }
+  function applyTheme() {
+    state.theme={...defaultState.theme,...(state.theme||{})}; const color=/^#[0-9a-f]{6}$/i.test(state.theme.primary)?state.theme.primary:THEME_PRESETS.teal; const root=document.documentElement;
+    root.style.setProperty('--primary',color); root.style.setProperty('--primary-dark',shade(color,.22)); root.style.setProperty('--primary-light',state.theme.mode==='dark'?'#173b39':tint(color,.91)); root.style.setProperty('--primary-border',tint(color,.62)); root.style.setProperty('--accent',shade(color,.12));
+    document.body.classList.toggle('theme-dark',state.theme.mode==='dark'); const meta=document.querySelector('meta[name="theme-color"]'); if(meta)meta.content=color;
+    const picker=document.getElementById('customThemeColor');if(picker)picker.value=color;const mode=document.getElementById('themeMode');if(mode)mode.value=state.theme.mode||'light';const label=document.getElementById('themeHexLabel');if(label)label.textContent=color.toUpperCase();document.querySelectorAll('.theme-swatch').forEach(b=>b.classList.toggle('active',b.dataset.theme===state.theme.preset));
+  }
+  function chooseTheme(name) { if(!THEME_PRESETS[name])return;state.theme={...state.theme,preset:name,primary:THEME_PRESETS[name]};applyTheme();saveState();showToast('Theme updated'); }
+  function setCustomTheme(color) { if(!/^#[0-9a-f]{6}$/i.test(color))return;state.theme={...state.theme,preset:'custom',primary:color};applyTheme();saveState();showToast('Custom color applied'); }
+  function setThemeMode(mode) { state.theme={...state.theme,mode:mode==='dark'?'dark':'light'};applyTheme();saveState();showToast(mode==='dark'?'Dark mode enabled':'Light mode enabled'); }
+  function resetTheme() { state.theme={...defaultState.theme};applyTheme();saveState();showToast('Default theme restored'); }
 
   function showToast(msg) {
     const t = document.getElementById('toast');
@@ -1146,6 +1199,28 @@ Welcome from ${state.clinic.name}. You have a dental appointment scheduled on ${
     switchRxBillSub(mode);
   }
 
+  function collectPatientDue(patientId) {
+    const p = state.patients.find(x => x.id === patientId);
+    if (!p) return;
+    const due = Math.max(0, Number(p.totalBilled || 0) - Number(p.totalPaid || 0));
+    if (due <= 0) { showToast('No due balance for this patient'); return; }
+    const val = prompt(`Collect Due Payment from ${p.name}\nCurrent Due: ৳${due}\nEnter amount received (৳):`, due);
+    if (val === null) return;
+    const paidNow = Number(val || 0);
+    if (paidNow <= 0) { alert('Please enter a valid Taka amount.'); return; }
+    p.totalPaid = Number(p.totalPaid || 0) + paidNow;
+    const newId = 'L-' + Date.now();
+    state.deletedIds.ledger = state.deletedIds.ledger.filter(x => x !== newId);
+    state.ledger.unshift({
+      id: newId, type: 'income', date: todayStr(),
+      patientId: p.id, patientName: p.name,
+      sector: 'Due Collection', amount: paidNow
+    });
+    saveState();
+    renderAll();
+    showToast(`৳${paidNow} due collected & auto-synced!`);
+  }
+
   function setPatientFilter(f, btn) {
     patientFilter = f;
     document.querySelectorAll('#tab-patients .seg-btn').forEach(b => b.classList.remove('active'));
@@ -1189,6 +1264,7 @@ Welcome from ${state.clinic.name}. You have a dental appointment scheduled on ${
           <div style="display:flex; gap:6px; margin-top:8px; flex-wrap:wrap;">
             <button class="btn btn-outline btn-sm" onclick="goToRxOrBill('${p.id}','rx')">Write Rx</button>
             <button class="btn btn-outline btn-sm" onclick="goToRxOrBill('${p.id}','bill')">Bill / Receipt</button>
+            ${due > 0 ? `<button class="btn btn-primary btn-sm" onclick="collectPatientDue('${p.id}')">Collect Due</button>` : ''}
             <button class="btn btn-soft btn-sm" onclick="sendWhatsAppReminder('${p.id}')">WhatsApp Reminder</button>
             <button class="btn btn-outline btn-sm" onclick="openPatientModal('${p.id}')">Edit</button>
             <button class="btn btn-danger btn-sm" onclick="deletePatient('${p.id}')">Delete</button>
@@ -1654,7 +1730,10 @@ Welcome from ${state.clinic.name}. You have a dental appointment scheduled on ${
             <strong>${p.name}</strong> <span style="font-size:11px; color:var(--muted);">(${p.mobile})</span>
             <div style="font-size:12px; color:var(--muted);">Total Billed: ${formatTaka(billed)} · Paid: ${formatTaka(paid)}</div>
           </div>
-          <span class="badge ${due > 0 ? 'badge-amber' : 'badge-green'}">Due: ${formatTaka(due)}</span>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span class="badge ${due > 0 ? 'badge-amber' : 'badge-green'}">Due: ${formatTaka(due)}</span>
+            ${due > 0 ? `<button class="btn btn-soft btn-sm" onclick="collectPatientDue('${p.id}')">Collect</button>` : ''}
+          </div>
         </div>
       `;
     }).join('') : '<div style="font-size:12px; color:var(--muted);">No patients recorded.</div>';
@@ -1728,12 +1807,30 @@ Welcome from ${state.clinic.name}. You have a dental appointment scheduled on ${
     return merged;
   }
 
+  function normalizeScriptUrl(rawUrl) {
+    const clean = (rawUrl || '').trim();
+    if (!clean) return '';
+    return clean;
+  }
+
+  function setSyncBadge(text, type = 'gray') {
+    const el = document.getElementById('syncEngineBadge');
+    if (!el) return;
+    el.textContent = text;
+    el.className = 'badge badge-' + type;
+  }
+
   function saveGoogleConfig() {
-    state.sync.scriptUrl = document.getElementById('setScriptUrl').value.trim();
+    const url = normalizeScriptUrl(document.getElementById('setScriptUrl').value);
+    if (url && !url.includes('script.google.com/macros/s/')) {
+      alert('সঠিক Google Apps Script Web App (/exec) URL দিন।');
+      return;
+    }
+    state.sync.scriptUrl = url;
     state.sync.googleEmail = document.getElementById('setGoogleEmail').value.trim();
     saveState();
     renderAll();
-    showToast('Google Sheets Web App URL saved!');
+    showToast('Google Sheets লিংক সেভ হয়েছে!');
   }
 
   function quickSyncOrSettings() {
@@ -1741,33 +1838,63 @@ Welcome from ${state.clinic.name}. You have a dental appointment scheduled on ${
     else switchTab('settings');
   }
 
-  async function pushToGoogleSheets() {
-    const url = (document.getElementById('setScriptUrl').value || state.sync.scriptUrl || '').trim();
-    if (!url) { alert('Please paste your Google Apps Script Web App URL in Settings first.'); switchTab('settings'); return; }
-    state.sync.scriptUrl = url;
-    saveState();
-    showToast('Syncing device data to Google Sheets...');
+  async function testGoogleConnection() {
+    const url = normalizeScriptUrl(document.getElementById('setScriptUrl').value || state.sync.scriptUrl);
+    if (!url) { alert('আগে Google Apps Script Web App URL দিন।'); return; }
+    setSyncBadge('Testing...', 'amber');
     try {
-      await fetch(url, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(state)
-      });
-      state.sync.lastSyncedAt = new Date().toLocaleString();
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      renderAll();
-      showToast('Synced to Google Sheets!');
+      const sep = url.includes('?') ? '&' : '?';
+      const res = await fetch(`${url}${sep}format=json&t=${Date.now()}`, { cache: 'no-store' });
+      const text = await res.text();
+      const json = JSON.parse(text);
+      if (json.status === 'success' || json.status === 'empty') {
+        setSyncBadge('Connected', 'green');
+        showToast('Google Sheet কানেকশন একদম ঠিক আছে!');
+      } else {
+        setSyncBadge('Check Script', 'amber');
+        alert('Sheet response: ' + (json.message || 'Unknown status'));
+      }
     } catch (err) {
-      alert('Sync failed: ' + err.message);
+      setSyncBadge('Error', 'red');
+      alert('কানেকশন যাচাই করা যায়নি: ' + err.message + '\n\nনিশ্চিত করুন Web App "Who has access: Anyone" সেট করা আছে এবং নতুন Version Deploy দেওয়া হয়েছে।');
     }
   }
 
-  async function pullFromGoogleSheets() {
-    const url = (document.getElementById('setScriptUrl').value || state.sync.scriptUrl || '').trim();
-    if (!url) { alert('Please paste your Google Apps Script Web App URL first.'); return; }
+  async function pushToGoogleSheets(silent = false) {
+    const url = normalizeScriptUrl(document.getElementById('setScriptUrl').value || state.sync.scriptUrl);
+    if (!url) {
+      if (!silent) { alert('Please paste your Google Apps Script Web App URL in Settings first.'); switchTab('settings'); }
+      return false;
+    }
     state.sync.scriptUrl = url;
-    showToast('Pulling & merging latest data from Google Sheets...');
+    saveState(true);
+    setSyncBadge('Pushing...', 'amber');
+    if (!silent) showToast('Google Sheets-এ তথ্য পাঠানো হচ্ছে...');
+    try {
+      const payloadUpdatedAt = state.updatedAt;
+      await fetch(url, {method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(state)});
+      const sep=url.includes('?')?'&':'?';
+      const verifyRes=await fetch(`${url}${sep}format=json&verify=${Date.now()}`,{cache:'no-store'});
+      const verifyJson=await verifyRes.json();
+      if(verifyJson.status!=='success'||!verifyJson.data||verifyJson.data.updatedAt!==payloadUpdatedAt) throw new Error('Google Sheet write could not be verified. Check Apps Script deployment and permissions.');
+      state.sync.lastSyncedAt=new Date().toLocaleString();localStorage.setItem(STORAGE_KEY,JSON.stringify(state));setSyncBadge('Synced','green');renderAll();
+      if(!silent)showToast('Google Sheets-এ Sync যাচাই হয়েছে!');return true;
+    } catch (err) {
+      setSyncBadge('Failed', 'red');
+      if (!silent) alert('Sync failed: ' + err.message);
+      return false;
+    }
+  }
+
+  async function pullFromGoogleSheets(silent = false) {
+    const url = normalizeScriptUrl(document.getElementById('setScriptUrl').value || state.sync.scriptUrl);
+    if (!url) {
+      if (!silent) alert('Please paste your Google Apps Script Web App URL first.');
+      return false;
+    }
+    state.sync.scriptUrl = url;
+    setSyncBadge('Pulling...', 'amber');
+    if (!silent) showToast('Google Sheets থেকে সর্বশেষ তথ্য আনা হচ্ছে...');
     try {
       const sep = url.includes('?') ? '&' : '?';
       const bustUrl = `${url}${sep}format=json&t=${Date.now()}`;
@@ -1777,24 +1904,32 @@ Welcome from ${state.clinic.name}. You have a dental appointment scheduled on ${
       try {
         json = JSON.parse(text);
       } catch (_) {
-        throw new Error('Web App did not return valid JSON. Please check Apps Script deployment.');
+        throw new Error('Apps Script JSON ফেরত দেয়নি। Deploy-এ "Anyone" ও New Version চেক করুন।');
       }
       if (json.status === 'success' && json.data) {
         state = mergeStates(state, json.data);
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        setSyncBadge('Live Synced', 'green');
         renderAll();
-        showToast('Mobile & Laptop data merged & synced!');
+        if (!silent) showToast('মোবাইল ও পিসির তথ্য সিঙ্ক ও মার্জ হয়েছে!');
+        return true;
+      } else if (json.status === 'empty') {
+        await pushToGoogleSheets(silent);
+        return true;
       } else {
-        alert(json.message || 'No backup data found in Google Sheet.');
+        if (!silent) alert(json.message || 'No backup data found in Google Sheet.');
+        return false;
       }
     } catch (err) {
-      alert('Could not fetch from Google Sheets: ' + err.message);
+      setSyncBadge('Offline / Check', 'amber');
+      if (!silent) alert('Could not fetch from Google Sheets: ' + err.message);
+      return false;
     }
   }
 
   async function syncBothWays() {
-    await pushToGoogleSheets();
-    setTimeout(() => { pullFromGoogleSheets(); }, 1300);
+    await pullFromGoogleSheets(true);
+    await pushToGoogleSheets(false);
   }
 
   function saveClinicProfile() {
@@ -1849,6 +1984,7 @@ Welcome from ${state.clinic.name}. You have a dental appointment scheduled on ${
   }
 
   function renderAll() {
+    applyTheme();
     const today = todayStr();
     const monthPrefix = today.slice(0, 7);
     document.getElementById('topBadge').textContent = getInitials(state.clinic.name);
@@ -1859,9 +1995,9 @@ Welcome from ${state.clinic.name}. You have a dental appointment scheduled on ${
 
     const pill = document.getElementById('syncStatusPill');
     if (state.sync.scriptUrl) {
-      pill.textContent = '● Google Sheet Linked';
+      pill.textContent = '● Auto-Sync Active';
       document.getElementById('homeSyncBtn').textContent = '⇅ Sync Now';
-      document.getElementById('homeSyncDesc').textContent = state.sync.lastSyncedAt ? `Last synced: ${state.sync.lastSyncedAt}` : 'Tap to sync Mobile & Laptop';
+      document.getElementById('homeSyncDesc').textContent = state.sync.lastSyncedAt ? `Auto-sync ON · Last synced: ${state.sync.lastSyncedAt}` : 'Auto-sync ON · Tap to sync Mobile & PC';
     } else {
       pill.textContent = '● Offline Local';
       document.getElementById('homeSyncBtn').textContent = 'Link Google Sheet';
@@ -1974,6 +2110,15 @@ Welcome from ${state.clinic.name}. You have a dental appointment scheduled on ${
     }
     renderAll();
     onSelectActivePatient();
+    if (state.sync && state.sync.scriptUrl) {
+      pullFromGoogleSheets(true);
+    }
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && state.sync && state.sync.scriptUrl) {
+      pullFromGoogleSheets(true);
+    }
   });
 </script>
 </body>
