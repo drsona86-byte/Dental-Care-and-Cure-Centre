@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Dental Care &amp; Cure Center — V6 Professional</title>
+  <title>Dental Care &amp; Cure Center — V6.3 Clinical Catalog & Dental Update</title>
   <meta name="theme-color" content="#047857" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -463,16 +463,16 @@
     .tab-section { display: none; }
     .tab-section.active { display: block; }
 
-    @page { size: A4; margin: 9mm; }
+    @page { size: A4 portrait; margin: 8mm; }
     @media print {
-      html, body { width: 100% !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; background: #fff !important; }
-      body * { visibility: hidden !important; }
-      #printArea, #printArea * { visibility: visible !important; }
-      #printArea { display:block !important; position:absolute !important; left:0 !important; top:0 !important; width:100% !important; max-width:none !important; margin:0 !important; padding:0 !important; color:#111 !important; background:#fff !important; font-family:Arial,sans-serif !important; font-size:10.5pt !important; }
+      html, body { width:100% !important; min-width:0 !important; min-height:0 !important; margin:0 !important; padding:0 !important; background:#fff !important; }
+      body * { visibility:hidden !important; }
+      #printArea, #printArea * { visibility:visible !important; }
+      #printArea { display:block !important; position:absolute !important; left:0 !important; top:0 !important; width:190mm !important; max-width:190mm !important; margin:0 !important; padding:0 !important; overflow:hidden !important; color:#111 !important; background:#fff !important; font-family:Arial,sans-serif !important; font-size:9.5pt !important; }
       #printArea .voucher-head, #printArea table, #printArea .rx-print-body, #printArea .rx-signature { break-inside:avoid !important; page-break-inside:avoid !important; }
-      #printArea .voucher-head { margin-bottom:7mm !important; }
-      #printArea table { width:100% !important; }
-      #printArea * { box-shadow:none !important; }
+      #printArea table { width:100% !important; table-layout:fixed !important; border-collapse:collapse !important; }
+      #printArea th, #printArea td { overflow-wrap:anywhere !important; word-break:normal !important; }
+      #printArea * { box-shadow:none !important; max-width:100% !important; }
       .bottom-nav, .topbar, .modal-backdrop, #toast { display:none !important; }
     }
   </style>
@@ -615,8 +615,8 @@
             <div class="form-group"><label>Rx Date</label><input type="date" id="rxDate" /></div>
             <div class="form-group"><label>Next Appointment</label><input type="date" id="rxNextDate" /></div>
           </div>
-          <div class="form-group"><label>Chief Complaint (C/C)</label><select aria-label="Common chief complaints" onchange="setDropdownValue('rxCC',this.value)"><option value="">-- Select common complaint --</option><option>Toothache / Dental pain</option><option>Sensitivity to hot and cold</option><option>Pain on biting</option><option>Swelling of gum / face</option><option>Bleeding gums</option><option>Bad breath</option><option>Food lodgement</option><option>Mobile tooth</option><option>Missing tooth</option><option>Broken / fractured tooth</option><option>Routine check-up</option></select><input type="text" id="rxCC" list="ccOptions" placeholder="Select or type complaint" /><datalist id="ccOptions"><option value="Toothache / Dental pain"><option value="Sensitivity to hot and cold"><option value="Pain on biting"><option value="Swelling of gum / face"><option value="Bleeding gums"><option value="Bad breath"><option value="Food lodgement"><option value="Mobile tooth"><option value="Missing tooth"><option value="Broken / fractured tooth"><option value="Routine check-up"></datalist></div>
-          <div class="form-group"><label>On Examination (O/E)</label><select aria-label="Common clinical findings" onchange="setDropdownValue('rxOE',this.value)"><option value="">-- Select clinical finding --</option><option>Deep caries</option><option>Deep caries, TTP (+)</option><option>Percussion tenderness (+)</option><option>Mobility Grade I</option><option>Mobility Grade II</option><option>Gingival inflammation</option><option>Bleeding on probing</option><option>Sinus tract present</option><option>Missing tooth</option><option>Fractured restoration</option></select><input type="text" id="rxOE" list="oeOptions" placeholder="Select or type clinical findings" /><datalist id="oeOptions"><option value="Deep caries"><option value="Deep caries, TTP (+)"><option value="Percussion tenderness (+)"><option value="Mobility Grade I"><option value="Mobility Grade II"><option value="Gingival inflammation"><option value="Bleeding on probing"><option value="Sinus tract present"><option value="Missing tooth"><option value="Fractured restoration"></datalist></div>
+          <div class="form-group"><label>Chief Complaint (C/C)</label><select id="rxCCDropdown" aria-label="Common chief complaints" onchange="setDropdownValue('rxCC',this.value)"><option value="">-- Select common complaint --</option></select><input type="text" id="rxCC" list="ccOptions" placeholder="Select or type complaint" /><datalist id="ccOptions"><option value="Toothache / Dental pain"><option value="Sensitivity to hot and cold"><option value="Pain on biting"><option value="Swelling of gum / face"><option value="Bleeding gums"><option value="Bad breath"><option value="Food lodgement"><option value="Mobile tooth"><option value="Missing tooth"><option value="Broken / fractured tooth"><option value="Routine check-up"></datalist></div>
+          <div class="form-group"><label>On Examination (O/E)</label><select id="rxOEDropdown" aria-label="Common clinical findings" onchange="setDropdownValue('rxOE',this.value)"><option value="">-- Select clinical finding --</option></select><input type="text" id="rxOE" list="oeOptions" placeholder="Select or type clinical findings" /><datalist id="oeOptions"><option value="Deep caries"><option value="Deep caries, TTP (+)"><option value="Percussion tenderness (+)"><option value="Mobility Grade I"><option value="Mobility Grade II"><option value="Gingival inflammation"><option value="Bleeding on probing"><option value="Sinus tract present"><option value="Missing tooth"><option value="Fractured restoration"></datalist></div>
           <div class="row-2">
             <div class="form-group"><label>Diagnosis (Dx)</label><select aria-label="Common diagnoses" onchange="setDropdownValue('rxDx',this.value)"><option value="">-- Select diagnosis --</option><option>Reversible pulpitis</option><option>Symptomatic irreversible pulpitis</option><option>Asymptomatic irreversible pulpitis</option><option>Pulp necrosis</option><option>Symptomatic apical periodontitis</option><option>Acute apical abscess</option><option>Chronic apical periodontitis</option><option>Dental caries</option><option>Chronic periodontitis</option><option>Gingivitis</option></select><input type="text" id="rxDx" list="dxOptions" placeholder="Select or type diagnosis" /><datalist id="dxOptions"><option value="Reversible pulpitis"><option value="Symptomatic irreversible pulpitis"><option value="Asymptomatic irreversible pulpitis"><option value="Pulp necrosis"><option value="Symptomatic apical periodontitis"><option value="Acute apical abscess"><option value="Chronic apical periodontitis"><option value="Dental caries"><option value="Chronic periodontitis"><option value="Gingivitis"></datalist></div>
             <div class="form-group"><label>Investigations (Ix)</label><input type="text" id="rxIx" list="ixOptions" placeholder="Select or type investigation" /><datalist id="ixOptions"><option value="RVG / IOPA"><option value="OPG"><option value="CBCT"><option value="Pulp vitality test"><option value="Percussion and palpation test"><option value="Periodontal probing"></datalist></div>
@@ -701,7 +701,7 @@
     <!-- 4. CLINIC CATALOG -->
     <section id="tab-catalog" class="tab-section">
       <div class="page-title">Clinic Catalog</div>
-      <div class="page-sub">Admin-editable dental procedure rates (৳) &amp; Bangladeshi brand medicines</div>
+      <div class="page-sub">Admin-editable dental procedure rates (৳) &amp; Bangladeshi medicines, mouthwash & oral-care catalogue</div>
 
       <div class="seg-bar">
         <button class="seg-btn active" id="catProcTab" onclick="switchCatalogSub('proc')">Procedures</button>
@@ -899,7 +899,7 @@
         <div class="form-group"><label>Occupation</label><input type="text" id="pOccupation" /></div>
       </div>
       <div class="form-group"><label>Address</label><input type="text" id="pAddress" /></div>
-      <div class="form-group"><label>Chief Complaint *</label><select aria-label="Common patient complaints" onchange="setDropdownValue('pComplaint',this.value)"><option value="">-- Select common complaint --</option><option>Toothache / Dental pain</option><option>Sensitivity to hot and cold</option><option>Pain on biting</option><option>Swelling of gum / face</option><option>Bleeding gums</option><option>Bad breath</option><option>Food lodgement</option><option>Mobile tooth</option><option>Missing tooth</option><option>Broken / fractured tooth</option><option>Routine check-up</option></select><input type="text" id="pComplaint" list="patientCcOptions" placeholder="Select or type patient complaint" /><datalist id="patientCcOptions"><option value="Toothache / Dental pain"><option value="Sensitivity to hot and cold"><option value="Pain on biting"><option value="Swelling of gum / face"><option value="Bleeding gums"><option value="Bad breath"><option value="Food lodgement"><option value="Mobile tooth"><option value="Missing tooth"><option value="Broken / fractured tooth"><option value="Routine check-up"></datalist></div>
+      <div class="form-group"><label>Chief Complaint *</label><select id="pComplaintDropdown" aria-label="Common patient complaints" onchange="setDropdownValue('pComplaint',this.value)"><option value="">-- Select common complaint --</option></select><input type="text" id="pComplaint" list="patientCcOptions" placeholder="Select or type patient complaint" /><datalist id="patientCcOptions"><option value="Toothache / Dental pain"><option value="Sensitivity to hot and cold"><option value="Pain on biting"><option value="Swelling of gum / face"><option value="Bleeding gums"><option value="Bad breath"><option value="Food lodgement"><option value="Mobile tooth"><option value="Missing tooth"><option value="Broken / fractured tooth"><option value="Routine check-up"></datalist></div>
       <div class="row-2">
         <div class="form-group"><label>Appointment Date</label><input type="date" id="pAppDate" /></div>
         <div class="form-group"><label>Appointment Time</label><input type="time" id="pAppTime" value="17:30" /></div>
@@ -937,6 +937,10 @@
       </div>
       <div class="form-group"><label>Generic Name *</label><input type="text" id="medGeneric" /></div>
       <div class="row-2">
+        <div class="form-group"><label>Manufacturer / Company</label><input type="text" id="medCompany" placeholder="e.g. Square Pharmaceuticals" /></div>
+        <div class="form-group"><label>Dosage Form</label><select id="medForm"><option>Tablet</option><option>Capsule</option><option>Syrup</option><option>Oral Suspension</option><option>Powder for Suspension</option><option>Pediatric Drops</option><option>Oral Solution</option><option>Other</option></select></div>
+      </div>
+      <div class="row-2">
         <div class="form-group"><label>Default Dose</label><input type="text" id="medDose" value="1+0+1" /></div>
         <div class="form-group"><label>Duration &amp; Instruction</label><input type="text" id="medDuration" value="After meal · 5 days" /></div>
       </div>
@@ -966,6 +970,74 @@
   const STORAGE_KEY = 'dental_pm_bd_en_v6';
   const LEGACY_STORAGE_KEYS = ['dental_pm_bd_en_v5', 'dental_pm_bd_en_v4'];
   const todayStr = () => new Date().toISOString().split('T')[0];
+
+  // Reference catalogue seed. No pediatric dose is pre-filled; clinician must verify current product label and prescribe.
+  const medicineSeedV62 = [
+    {id:'BD62-SQ-ACE-SYR',brand:'Syr. Ace',strength:'120 mg/5 ml',generic:'Paracetamol',company:'Square Pharmaceuticals PLC',form:'Syrup',dose:'',duration:''},
+    {id:'BD62-SQ-ALATROL-SYR',brand:'Syr. Alatrol',strength:'5 mg/5 ml',generic:'Cetirizine Hydrochloride',company:'Square Pharmaceuticals PLC',form:'Syrup',dose:'',duration:''},
+    {id:'BD62-SQ-ALARID-SYR',brand:'Syr. Alarid',strength:'1 mg/5 ml',generic:'Ketotifen Fumarate',company:'Square Pharmaceuticals PLC',form:'Syrup',dose:'',duration:''},
+    {id:'BD62-IN-PROVITEN',brand:'Syr. Proviten JR',strength:'As labelled',generic:'Multivitamin & Multimineral',company:'Incepta Pharmaceuticals Ltd.',form:'Syrup',dose:'',duration:''},
+    {id:'BD62-BX-NAPA-SUS',brand:'Susp. Napa',strength:'120 mg/5 ml',generic:'Paracetamol',company:'Beximco Pharmaceuticals Ltd.',form:'Oral Suspension',dose:'',duration:''},
+    {id:'BD62-BX-AZITHROCIN',brand:'Azithrocin',strength:'200 mg/5 ml',generic:'Azithromycin Dihydrate',company:'Beximco Pharmaceuticals Ltd.',form:'Powder for Suspension',dose:'',duration:''},
+    {id:'BD62-HC-ABICON',brand:'Susp. Abicon',strength:'500 mg + 100 mg/5 ml',generic:'Sodium Alginate + Potassium Bicarbonate',company:'Healthcare Pharmaceuticals Ltd.',form:'Oral Suspension',dose:'',duration:''},
+    {id:'BD62-RE-BACTAMOX',brand:'Bactamox',strength:'125 mg/5 ml',generic:'Amoxicillin Trihydrate',company:'Renata PLC',form:'Powder for Suspension',dose:'',duration:''},
+    {id:'BD62-RE-MAZICJR',brand:'Syr. Mazic Jr',strength:'4.05 mg/5 ml',generic:'Zinc Sulfate Monohydrate',company:'Renata PLC',form:'Syrup',dose:'',duration:''},
+    {id:'BD62-SKF-NYCOFD',brand:'Syr. Nycof-D',strength:'(14 mg + 6.5 mg + 2 mg)/5 ml',generic:'Diphenhydramine + Dextromethorphan + Levomenthol',company:'Eskayef Pharmaceuticals Ltd.',form:'Syrup',dose:'',duration:''},
+    {id:'BD62-OP-ABDORIN',brand:'Syr. Abdorin',strength:'10 mg/5 ml',generic:'Dicycloverine Hydrochloride',company:'Opsonin Pharma Ltd.',form:'Syrup',dose:'',duration:''},
+    {id:'BD62-OP-ACERUX',brand:'Susp. Acerux',strength:'200 mg/5 ml',generic:'Acyclovir',company:'Opsonin Pharma Ltd.',form:'Oral Suspension',dose:'',duration:''},
+    {id:'BD62-AR-AMYCIN',brand:'A-Mycin',strength:'125 mg/5 ml',generic:'Erythromycin',company:'Aristopharma Ltd.',form:'Powder for Suspension',dose:'',duration:''},
+    {id:'BD62-AR-ARISTOKID',brand:'Syr. Aristo Kid',strength:'As labelled',generic:'Multivitamin & Multimineral',company:'Aristopharma Ltd.',form:'Syrup',dose:'',duration:''},
+    {id:'BD62-PO-AMBROSOL',brand:'Syr. Ambrosol',strength:'15 mg/5 ml',generic:'Ambroxol Hydrochloride',company:'Popular Pharmaceuticals Ltd.',form:'Syrup',dose:'',duration:''},
+    {id:'BD62-PO-DELKOF',brand:'Syr. Delkof Plus',strength:'(10 mg + 30 mg + 1.25 mg)/5 ml',generic:'Dextromethorphan + Pseudoephedrine + Triprolidine',company:'Popular Pharmaceuticals Ltd.',form:'Syrup',dose:'',duration:''},
+    {id:'BD62-AC-FAST',brand:'Susp. Fast',strength:'120 mg/5 ml',generic:'Paracetamol',company:'ACME Laboratories Ltd.',form:'Oral Suspension',dose:'',duration:''},
+    {id:'BD62-AC-NUTRUM',brand:'Syr. Nutrum Junior',strength:'As labelled',generic:'Multivitamin & Multimineral',company:'ACME Laboratories Ltd.',form:'Syrup',dose:'',duration:''}
+  ];
+
+  // Clinical pick-lists: editable free-text remains available beside every dropdown.
+  const dentalComplaintList = [
+    'Toothache / spontaneous dental pain','Pain on biting / chewing','Lingering pain to cold','Lingering pain to heat','Short sharp cold sensitivity','Sweet sensitivity','Night pain / sleep disturbance','Referred pain','Gum pain / tenderness','Gum swelling','Facial swelling','Bleeding gums','Bad breath / halitosis','Food lodgement','Mobile tooth','Missing tooth','Broken / fractured tooth','Chipped tooth','Lost filling / restoration','Crown dislodged','Denture pain / ulceration','Denture loose / unstable','Difficulty chewing','Difficulty opening mouth','Jaw joint pain','Clicking jaw joint','口Dry mouth / xerostomia','Mouth ulcer','White patch in mouth','Red patch in mouth','Burning mouth sensation','Tongue pain / lesion','Oral mucosal swelling','Wisdom tooth pain','Pericoronitis symptoms','Post-extraction pain','Post-extraction bleeding','Post-RCT pain','Sensitivity after restoration','Cosmetic concern / discoloured tooth','Spacing / diastema','Crowding / malaligned teeth','Protruding teeth','Traumatic dental injury','Tooth wear / attrition','Tooth erosion','Fractured denture','Routine dental check-up','Scaling / cleaning request','Consultation for oral lesion'
+  ].map(x=>x.replace('口',''));
+  const dentalOEList = [
+    'Deep dentinal caries','Caries close to pulp','Caries with pulp exposure','Recurrent caries around restoration','Non-carious cervical lesion','Attrition facets present','Abrasion lesion present','Erosion lesion present','Enamel fracture','Dentine fracture','Crown fracture','Root fracture suspected','Defective restoration','Lost restoration','Open margin / marginal gap','Cracked tooth suspected','Tenderness to percussion (TTP +)','Tenderness to palpation (TTPal +)','No response to cold test','Exaggerated response to cold test','Lingering response to cold test','EPT response absent','EPT response reduced','Mobility Grade I','Mobility Grade II','Mobility Grade III','Physiological mobility','Gingival erythema','Gingival oedema','Bleeding on probing (BOP +)','Generalised plaque deposits','Supragingival calculus','Subgingival calculus','Periodontal pocket 4–5 mm','Periodontal pocket ≥6 mm','Clinical attachment loss','Gingival recession','Furcation involvement','Suppuration on probing','Sinus tract present','Fluctuant vestibular swelling','Diffuse facial swelling','Pericoronal inflammation','Partially erupted third molar','Impacted tooth suspected','Missing tooth / edentulous space','Tooth discolouration','Pulp chamber calcification suspected','Mucosal ulceration','White mucosal lesion','Red mucosal lesion','Leukoplakia-like patch (needs assessment)','Lichen-planus-like striae','Denture-induced traumatic ulcer','TMJ clicking','Reduced mouth opening / trismus','Tender regional lymph nodes','Normal soft-tissue examination'
+  ];
+  function populateClinicalDropdowns(){
+    const fill=(id,arr)=>{const el=document.getElementById(id); if(!el)return; const first=el.options[0]; el.innerHTML=''; el.appendChild(first); arr.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;el.appendChild(o);});};
+    fill('rxCCDropdown',dentalComplaintList); fill('pComplaintDropdown',dentalComplaintList); fill('rxOEDropdown',dentalOEList);
+  }
+
+  // Additional oral-care products. These are catalog items, not automatic prescribing advice.
+  const oralCareSeedV63 = [
+    {id:'BD63-OR-MEDIPLUS-DS',brand:'Mediplus DS Toothpaste',strength:'As labelled',generic:'Oral hygiene toothpaste (fluoride formulation; verify pack)',company:'Mediplus',form:'Toothpaste',dose:'',duration:'',category:'Oral Care'},
+    {id:'BD63-OR-SENSO-TP',brand:'Sensodyne Toothpaste',strength:'As labelled',generic:'Desensitising toothpaste (formulation varies)',company:'Haleon',form:'Toothpaste',dose:'',duration:'',category:'Oral Care'},
+    {id:'BD63-OR-SENSO-MW',brand:'Sensodyne Mouthwash',strength:'As labelled',generic:'Mouth rinse (formulation varies)',company:'Haleon',form:'Mouthwash',dose:'',duration:'',category:'Mouthwash'},
+    {id:'BD63-MW-HEXISOL',brand:'Hexisol Mouthwash',strength:'As labelled',generic:'Chlorhexidine Gluconate (verify concentration)',company:'ACI Limited',form:'Mouthwash',dose:'',duration:'',category:'Mouthwash'},
+    {id:'BD63-MW-ORADEX',brand:'Oradex Mouthwash',strength:'As labelled',generic:'Chlorhexidine Gluconate (verify concentration)',company:'Incepta Pharmaceuticals Ltd.',form:'Mouthwash',dose:'',duration:'',category:'Mouthwash'},
+    {id:'BD63-MW-HEXIDINE',brand:'Hexidine Mouthwash',strength:'As labelled',generic:'Chlorhexidine Gluconate (verify concentration)',company:'Square Pharmaceuticals PLC',form:'Mouthwash',dose:'',duration:'',category:'Mouthwash'},
+    {id:'BD63-MW-ORALB',brand:'Oral-B Mouthwash',strength:'As labelled',generic:'Antiseptic / fluoride rinse (formulation varies)',company:'Oral-B',form:'Mouthwash',dose:'',duration:'',category:'Mouthwash'}
+  ];
+
+  // Verified examples + starter catalog entries. Check the current pack/DGDA record before use.
+  // This intentionally avoids inventing 4 products per company where manufacturer attribution is not confirmed.
+  const medicineSeedV63 = [
+    {id:'BD63-SQ-MOXACIL',brand:'Moxacil',strength:'As labelled',generic:'Amoxicillin',company:'Square Pharmaceuticals PLC',form:'Capsule / Powder for Suspension',dose:'',duration:'',category:'Antibiotic'},
+    {id:'BD63-SQ-COTRIM',brand:'Cotrim',strength:'As labelled',generic:'Sulphamethoxazole + Trimethoprim',company:'Square Pharmaceuticals PLC',form:'Tablet / Suspension',dose:'',duration:'',category:'Antibiotic'},
+    {id:'BD63-BX-BACTAMOX',brand:'Bactamox',strength:'As labelled',generic:'Amoxicillin + Clavulanic Acid',company:'Beximco Pharmaceuticals PLC',form:'Tablet / Powder for Suspension',dose:'',duration:'',category:'Antibiotic'},
+    {id:'BD63-BX-AZITHROCIN',brand:'Azithrocin',strength:'As labelled',generic:'Azithromycin',company:'Beximco Pharmaceuticals PLC',form:'Tablet / Powder for Suspension',dose:'',duration:'',category:'Antibiotic'},
+    {id:'BD63-RE-BACTIPRONT',brand:'Bactipront',strength:'As labelled',generic:'Sulphamethoxazole + Trimethoprim',company:'Renata PLC',form:'Tablet',dose:'',duration:'',category:'Antibiotic'},
+    {id:'BD63-IN-ADORA',brand:'Adora',strength:'As labelled',generic:'Cefadroxil',company:'Incepta Pharmaceuticals Ltd.',form:'Capsule / Powder for Suspension / Paediatric Drops',dose:'',duration:'',category:'Antibiotic'},
+    {id:'BD63-IN-INCOTIM',brand:'Incotim',strength:'As labelled',generic:'Sulphamethoxazole + Trimethoprim',company:'Incepta Pharmaceuticals Ltd.',form:'Tablet',dose:'',duration:'',category:'Antibiotic'},
+    {id:'BD63-AR-AMYCIN',brand:'A-Mycin',strength:'As labelled',generic:'Erythromycin',company:'Aristopharma Ltd.',form:'Powder for Suspension',dose:'',duration:'',category:'Antibiotic'},
+    {id:'BD63-OP-COTS',brand:'Cots',strength:'As labelled',generic:'Sulphamethoxazole + Trimethoprim',company:'Opsonin Pharma Limited',form:'Tablet',dose:'',duration:'',category:'Antibiotic'},
+    {id:'BD63-OP-ACERUX',brand:'Acerux',strength:'As labelled',generic:'Acyclovir',company:'Opsonin Pharma Limited',form:'Oral Suspension',dose:'',duration:'',category:'Antiviral'},
+    {id:'BD63-ACI-ACIFLOX',brand:'Aciflox',strength:'As labelled',generic:'Sparfloxacin',company:'ACI Limited',form:'Tablet',dose:'',duration:'',category:'Antibiotic'},
+    {id:'BD63-ACI-ACIPHIN',brand:'Aciphin',strength:'As labelled',generic:'Ceftriaxone',company:'ACI Limited',form:'Injection',dose:'',duration:'',category:'Antibiotic'},
+    {id:'BD63-IBN-ALGIREX',brand:'Algirex',strength:'As labelled',generic:'Etoricoxib',company:'Ibn Sina Pharmaceuticals Ltd.',form:'Tablet',dose:'',duration:'',category:'Analgesic'},
+    {id:'BD63-IBN-ABEXPLUS',brand:'Abex Plus',strength:'As labelled',generic:'Guaifenesin + Levomenthol + Diphenhydramine',company:'Ibn Sina Pharmaceuticals Ltd.',form:'Syrup',dose:'',duration:'',category:'Cough / Cold'},
+    {id:'BD63-RE-MAZICJR',brand:'Mazic Jr',strength:'As labelled',generic:'Zinc Sulfate',company:'Renata PLC',form:'Syrup',dose:'',duration:'',category:'Supplement'},
+    {id:'BD63-SQ-ACE',brand:'Ace',strength:'As labelled',generic:'Paracetamol',company:'Square Pharmaceuticals PLC',form:'Tablet / Suspension',dose:'',duration:'',category:'Analgesic'},
+    {id:'BD63-BX-KETOPRO',brand:'Ketopro',strength:'25 mg',generic:'Dexketoprofen',company:'Beximco Pharmaceuticals PLC',form:'Tablet',dose:'',duration:'',category:'Analgesic'},
+    {id:'BD63-IN-ACTIDEX',brand:'Actidex',strength:'25 mg',generic:'Dexketoprofen',company:'Incepta Pharmaceuticals Ltd.',form:'Tablet',dose:'',duration:'',category:'Analgesic'}
+  ];
 
   const defaultState = {
     updatedAt: new Date().toISOString(),
@@ -1029,6 +1101,9 @@
     merged.patients = Array.isArray(merged.patients) ? merged.patients : [];
     merged.procedures = Array.isArray(merged.procedures) ? merged.procedures : [];
     merged.medicines = Array.isArray(merged.medicines) ? merged.medicines : [];
+    const existingMedIds = new Set(merged.medicines.map(m => m.id));
+    medicineSeedV62.forEach(m => { if (!existingMedIds.has(m.id) && !(merged.deletedIds.medicines || []).includes(m.id)) merged.medicines.push({...m}); });
+    [...medicineSeedV63, ...oralCareSeedV63].forEach(m => { if (!existingMedIds.has(m.id) && !merged.medicines.some(x=>x.id===m.id) && !(merged.deletedIds.medicines || []).includes(m.id)) merged.medicines.push({...m}); });
     merged.ledger = Array.isArray(merged.ledger) ? merged.ledger : [];
     merged.prescriptions = Array.isArray(merged.prescriptions) ? merged.prescriptions : [];
     merged.bills = Array.isArray(merged.bills) ? merged.bills : [];
@@ -1097,6 +1172,7 @@
     document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
     document.getElementById('tab-' + tab).classList.add('active');
     document.getElementById('nav-' + tab).classList.add('active');
+    populateClinicalDropdowns();
     renderAll();
   }
 
@@ -1304,12 +1380,12 @@ Welcome from ${state.clinic.name}. You have a dental appointment scheduled on ${
 
   function renderRxMedPicker() {
     const q = (document.getElementById('rxMedSearch').value || '').toLowerCase();
-    const filtered = state.medicines.filter(m => `${m.brand} ${m.strength} ${m.generic}`.toLowerCase().includes(q));
+    const filtered = state.medicines.filter(m => `${m.brand} ${m.strength} ${m.generic} ${m.company || ''} ${m.form || ''}`.toLowerCase().includes(q));
     document.getElementById('rxMedPicker').innerHTML = filtered.map(m => `
       <div style="display:flex; justify-content:space-between; align-items:center; padding:7px 4px; border-bottom:1px solid #f1f5f9;">
         <div>
           <div style="font-weight:600; font-size:13px;">${m.brand} ${m.strength} <span style="color:var(--primary);">(${m.generic})</span></div>
-          <div style="font-size:11px; color:var(--muted);">${m.dose} · ${m.duration}</div>
+          <div style="font-size:11px; color:var(--muted);">${m.company || 'Company not set'} · ${m.form || 'Form not set'}${m.dose ? ' · '+m.dose : ''}${m.duration ? ' · '+m.duration : ''}</div>
         </div>
         <button class="btn btn-soft btn-sm" onclick="addMedToRx('${m.id}')">+ Add</button>
       </div>
@@ -1498,7 +1574,7 @@ Welcome from ${state.clinic.name}. You have a dental appointment scheduled on ${
         <div><strong>Patient:</strong> ${p.name} (${p.id})<br/><strong>Mobile:</strong> ${p.mobile}</div>
         <div style="text-align:right;"><strong>Date:</strong> ${todayStr()}<br/><strong>Method:</strong> ${method}</div>
       </div>
-      <table style="width:100%; border-collapse:collapse; font-size:12px; margin-bottom:10px;">
+      <table style="width:100%;max-width:100%;table-layout:fixed;border-collapse:collapse;font-size:12px;margin-bottom:10px;">
         <thead>
           <tr style="background:#f1f5f9; text-align:left;">
             <th style="padding:6px;">#</th>
@@ -1552,13 +1628,41 @@ Welcome from ${state.clinic.name}. You have a dental appointment scheduled on ${
   function printVoucher(type) {
     renderRxPreview();
     renderBillPreview();
-    const html = type === 'rx' ? document.getElementById('rxPreviewBox').innerHTML : document.getElementById('billPreviewBox').innerHTML;
-    const area = document.getElementById('printArea');
-    area.innerHTML = html;
-    area.style.display = 'block';
-    const cleanup = () => { area.style.display = 'none'; area.innerHTML = ''; window.removeEventListener('afterprint', cleanup); };
-    window.addEventListener('afterprint', cleanup, { once: true });
-    requestAnimationFrame(() => window.print());
+    const source = type === 'rx' ? document.getElementById('rxPreviewBox') : document.getElementById('billPreviewBox');
+    const content = source ? source.innerHTML : '';
+    if (!content.trim()) { alert('প্রিন্ট করার মতো ভাউচার পাওয়া যায়নি।'); return; }
+    const frame = document.createElement('iframe');
+    frame.setAttribute('aria-hidden', 'true');
+    frame.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden;';
+    document.body.appendChild(frame);
+    const doc = frame.contentWindow.document;
+    const title = type === 'rx' ? 'Prescription' : 'Money Receipt';
+    frame.onload = () => {
+      setTimeout(() => {
+        try { frame.contentWindow.focus(); frame.contentWindow.print(); } catch(e) { alert('Print window could not open. Please allow printing.'); }
+      }, 300);
+    };
+    doc.open();
+    doc.write(`<!doctype html><html><head><meta charset="utf-8"><title>${title}</title>
+      <style>
+        @page{size:A4 portrait;margin:10mm}
+        *{box-sizing:border-box!important}
+        :root{--primary:#087f73;--muted:#64748b;--border:#cbd5e1}
+        html,body{margin:0!important;padding:0!important;width:190mm!important;min-width:0!important;background:#fff!important;color:#111!important;font-family:Arial,sans-serif!important;font-size:10pt!important;line-height:1.35!important}
+        .voucher{width:190mm;max-width:190mm;margin:0 auto;padding:0;overflow:hidden;overflow-wrap:anywhere;word-break:normal}
+        .voucher-head{margin-bottom:5mm!important;padding-bottom:3mm!important;border-bottom:1px solid #111}
+        table{width:100%!important;max-width:100%!important;table-layout:fixed!important;border-collapse:collapse!important}
+        th,td{padding:5px!important;vertical-align:top!important;overflow-wrap:anywhere!important;word-break:break-word!important}
+        img,svg{max-width:100%!important}
+        p,div,span,strong{max-width:100%}
+        .rx-signature{break-inside:avoid!important;page-break-inside:avoid!important;margin-top:14mm!important}
+        .rx-print-body,.voucher-head,table,.rx-signature{break-inside:avoid!important;page-break-inside:avoid!important}
+        *{box-shadow:none!important}
+      </style></head><body><main class="voucher">${content}</main></body></html>`);
+    doc.close();
+    const cleanup = () => { try { frame.remove(); } catch(e){} };
+    frame.contentWindow.addEventListener('afterprint', cleanup, {once:true});
+    setTimeout(cleanup, 60000);
   }
 
   function switchCatalogSub(sub) {
@@ -1613,12 +1717,16 @@ Welcome from ${state.clinic.name}. You have a dental appointment scheduled on ${
       document.getElementById('medBrand').value = m.brand;
       document.getElementById('medStrength').value = m.strength;
       document.getElementById('medGeneric').value = m.generic;
+      document.getElementById('medCompany').value = m.company || '';
+      document.getElementById('medForm').value = m.form || 'Tablet';
       document.getElementById('medDose').value = m.dose;
       document.getElementById('medDuration').value = m.duration;
     } else {
       document.getElementById('medBrand').value = '';
       document.getElementById('medStrength').value = '';
       document.getElementById('medGeneric').value = '';
+      document.getElementById('medCompany').value = '';
+      document.getElementById('medForm').value = 'Tablet';
       document.getElementById('medDose').value = '1+0+1';
       document.getElementById('medDuration').value = 'After meal · 5 days';
     }
@@ -1630,16 +1738,18 @@ Welcome from ${state.clinic.name}. You have a dental appointment scheduled on ${
     const brand = document.getElementById('medBrand').value.trim();
     const strength = document.getElementById('medStrength').value.trim();
     const generic = document.getElementById('medGeneric').value.trim();
+    const company = document.getElementById('medCompany').value.trim();
+    const form = document.getElementById('medForm').value;
     const dose = document.getElementById('medDose').value.trim();
     const duration = document.getElementById('medDuration').value.trim();
     if (!brand || !generic) { alert('Enter brand and generic name.'); return; }
     if (id) {
       const idx = state.medicines.findIndex(x => x.id === id);
-      state.medicines[idx] = { id, brand, strength, generic, dose, duration };
+      state.medicines[idx] = { id, brand, strength, generic, company, form, dose, duration };
     } else {
       const newId = 'M-' + Date.now();
       state.deletedIds.medicines = state.deletedIds.medicines.filter(x => x !== newId);
-      state.medicines.push({ id: newId, brand, strength, generic, dose, duration });
+      state.medicines.push({ id: newId, brand, strength, generic, company, form, dose, duration });
     }
     saveState(); closeModal('medModal'); renderAll(); showToast('Medicine saved');
   }
@@ -2092,7 +2202,7 @@ Welcome from ${state.clinic.name}. You have a dental appointment scheduled on ${
       <div class="item-row" style="display:flex; justify-content:space-between; align-items:center;">
         <div>
           <strong style="color:var(--primary);">${m.brand} ${m.strength}</strong> <strong>(${m.generic})</strong>
-          <div style="font-size:12px; color:var(--muted);">Default: ${m.dose} · ${m.duration}</div>
+          <div style="font-size:12px; color:var(--muted);">${m.company || 'Company not set'} · ${m.form || 'Form not set'}${m.dose ? ' · Default: '+m.dose : ''}${m.duration ? ' · '+m.duration : ''}</div>
         </div>
         <div style="display:flex; gap:6px;">
           <button class="btn btn-outline btn-sm" onclick="openMedModal('${m.id}')">Edit</button>
@@ -2124,6 +2234,7 @@ Welcome from ${state.clinic.name}. You have a dental appointment scheduled on ${
   }
 
   window.addEventListener('DOMContentLoaded', () => {
+    populateClinicalDropdowns();
     document.getElementById('rxDate').value = todayStr();
     document.getElementById('accountDateInput').value = todayStr();
     if (state.security && state.security.enabled && state.security.pass) {
