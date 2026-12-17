@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Dental Care &amp; Cure Center — V10</title>
+  <title>Dental Care &amp; Cure Center — V6.3 Clinical Catalog & Dental Update</title>
   <meta name="theme-color" content="#047857" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -431,15 +431,6 @@
       margin-bottom: 6px;
     }
 
-    .password-wrap{position:relative;display:flex;align-items:center}
-    .password-wrap input{padding-right:48px}
-    .password-toggle{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:9px;background:transparent;color:var(--muted);display:grid;place-items:center;cursor:pointer}
-    .password-toggle svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-    .password-toggle:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
-    .login-error{display:none;margin:0 0 10px;padding:9px 11px;border-radius:10px;background:var(--danger-bg);color:var(--danger);font-size:12px;line-height:1.45}
-    .login-help{font-size:11px;line-height:1.5;color:var(--muted);text-align:center;margin:12px 4px 0}
-    .lock-overlay .card{box-shadow:0 12px 40px rgba(15,23,42,.10)}
-
     .lock-overlay {
       position: fixed;
       inset: 0;
@@ -501,17 +492,9 @@
       </div>
       <div class="form-group">
         <label>Password</label>
-        <div class="password-wrap">
-          <input type="password" id="unlockPass" placeholder="Enter password" autocomplete="current-password" onkeydown="if(event.key==='Enter')attemptUnlock()" />
-          <button class="password-toggle" type="button" aria-label="Show password" title="Show password" onclick="togglePasswordVisibility('unlockPass',this)">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
-          </button>
-        </div>
+        <input type="password" id="unlockPass" placeholder="Enter password" />
       </div>
-      <div id="loginError" class="login-error" role="alert" aria-live="polite"></div>
       <button class="btn btn-primary btn-full" onclick="attemptUnlock()">Unlock Clinic Ledger</button>
-      <p style="text-align:center;margin:12px 0 0"><a href="#" onclick="forgotClinicPassword();return false">Forgot Password?</a></p>
-      <p class="login-help">যেকোনো ব্রাউজার থেকে কেন্দ্রীয় Login ব্যবহার করুন। Password Reset করতে নিবন্ধিত Email প্রয়োজন।</p>
     </div>
   </div>
 
@@ -810,11 +793,11 @@
           <span class="badge badge-gray" id="syncEngineBadge">Ready</span>
         </div>
         <div style="font-size:12px; color:var(--muted); margin-bottom:12px; line-height:1.45;">
-          প্রথমে Cloudflare Worker Deploy করুন। নিচে Worker URL দিন—Apps Script-এর /exec URL এখানে দেবেন না।
+          Apps Script-এ <code>Code.gs</code> পেস্ট করে <strong>Deploy → New deployment → Web app</strong> দিন (<strong>Execute as: Me</strong>, <strong>Who has access: Anyone</strong>) এবং <code>/exec</code> লিংকটি নিচে দিন।
         </div>
         <div class="form-group">
-          <label>Secure API Proxy URL</label>
-          <input type="url" id="setScriptUrl" placeholder="https://your-worker.yourname.workers.dev" />
+          <label>Google Apps Script Web App URL (/exec)</label>
+          <input type="url" id="setScriptUrl" placeholder="https://script.google.com/macros/s/.../exec" />
         </div>
         <div class="form-group">
           <label>Connected Google Account Email (Optional Note)</label>
@@ -850,8 +833,8 @@
           <input type="checkbox" id="setLockEnabled" style="width:20px; height:20px;" />
         </div>
         <div class="form-group"><label>Email or Mobile Number</label><input type="text" id="setLockUser" placeholder="doctor@clinic.com or 017XXXXXXXX" /></div>
-        <div class="form-group"><label>Password</label><div class="password-wrap"><input type="password" id="setLockPass" placeholder="Min 4 characters" /><button class="password-toggle" type="button" onclick="togglePasswordVisibility('setLockPass',this)" aria-label="Show password"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
-        <div class="form-group"><label>Confirm Password</label><div class="password-wrap"><input type="password" id="setLockConfirm" placeholder="Re-enter password" /><button class="password-toggle" type="button" onclick="togglePasswordVisibility('setLockConfirm',this)" aria-label="Show password"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+        <div class="form-group"><label>Password</label><input type="password" id="setLockPass" placeholder="Min 4 characters" /></div>
+        <div class="form-group"><label>Confirm Password</label><input type="password" id="setLockConfirm" placeholder="Re-enter password" /></div>
         <button class="btn btn-dark btn-full" onclick="saveSecuritySettings()">Save Security Settings</button>
       </div>
 
@@ -1972,8 +1955,8 @@ Welcome from ${state.clinic.name}. You have a dental appointment scheduled on ${
 
   function saveGoogleConfig() {
     const url = normalizeScriptUrl(document.getElementById('setScriptUrl').value);
-    if (url && !/^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev(?:\/.*)?$/i.test(url)) {
-      alert('Cloudflare Worker-এর HTTPS URL দিন (workers.dev)।')
+    if (url && !url.includes('script.google.com/macros/s/')) {
+      alert('সঠিক Google Apps Script Web App (/exec) URL দিন।');
       return;
     }
     state.sync.scriptUrl = url;
@@ -1990,11 +1973,11 @@ Welcome from ${state.clinic.name}. You have a dental appointment scheduled on ${
 
   async function testGoogleConnection() {
     const url = normalizeScriptUrl(document.getElementById('setScriptUrl').value || state.sync.scriptUrl);
-    if (!url) { alert('আগে Cloudflare Worker URL দিন।'); return; }
+    if (!url) { alert('আগে Google Apps Script Web App URL দিন।'); return; }
     setSyncBadge('Testing...', 'amber');
     try {
       const sep = url.includes('?') ? '&' : '?';
-      const res = await fetch(`${url}${sep}format=json&t=${Date.now()}&token=${encodeURIComponent(sessionStorage.getItem('dcc_auth_token')||'')}`, { cache: 'no-store' });
+      const res = await fetch(`${url}${sep}format=json&t=${Date.now()}`, { cache: 'no-store' });
       const text = await res.text();
       const json = JSON.parse(text);
       if (json.status === 'success' || json.status === 'empty') {
@@ -2013,7 +1996,7 @@ Welcome from ${state.clinic.name}. You have a dental appointment scheduled on ${
   async function pushToGoogleSheets(silent = false) {
     const url = normalizeScriptUrl(document.getElementById('setScriptUrl').value || state.sync.scriptUrl);
     if (!url) {
-      if (!silent) { alert('Settings-এ আগে Cloudflare Worker URL দিন।'); switchTab('settings'); }
+      if (!silent) { alert('Please paste your Google Apps Script Web App URL in Settings first.'); switchTab('settings'); }
       return false;
     }
     state.sync.scriptUrl = url;
@@ -2022,13 +2005,9 @@ Welcome from ${state.clinic.name}. You have a dental appointment scheduled on ${
     if (!silent) showToast('Google Sheets-এ তথ্য পাঠানো হচ্ছে...');
     try {
       const payloadUpdatedAt = state.updatedAt;
-      const authToken=sessionStorage.getItem('dcc_auth_token')||'';
-      if(!authToken) throw new Error('Login session পাওয়া যায়নি। আবার Login করুন।');
-      const postRes=await fetch(url, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...state,_authToken:authToken})});
-      const postText=await postRes.text(); let postJson; try{postJson=JSON.parse(postText)}catch(e){throw new Error('Proxy থেকে বৈধ JSON পাওয়া যায়নি। Worker/GAS URL পরীক্ষা করুন।')}
-      if(!postRes.ok||postJson.status!=='success') throw new Error(postJson.message||'Google Sheets-এ তথ্য লেখা যায়নি।');
+      await fetch(url, {method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(state)});
       const sep=url.includes('?')?'&':'?';
-      const verifyRes=await fetch(`${url}${sep}format=json&verify=${Date.now()}&token=${encodeURIComponent(authToken)}`,{cache:'no-store'});
+      const verifyRes=await fetch(`${url}${sep}format=json&verify=${Date.now()}`,{cache:'no-store'});
       const verifyJson=await verifyRes.json();
       if(verifyJson.status!=='success'||!verifyJson.data||verifyJson.data.updatedAt!==payloadUpdatedAt) throw new Error('Google Sheet write could not be verified. Check Apps Script deployment and permissions.');
       state.sync.lastSyncedAt=new Date().toLocaleString();localStorage.setItem(STORAGE_KEY,JSON.stringify(state));setSyncBadge('Synced','green');renderAll();
@@ -2043,7 +2022,7 @@ Welcome from ${state.clinic.name}. You have a dental appointment scheduled on ${
   async function pullFromGoogleSheets(silent = false) {
     const url = normalizeScriptUrl(document.getElementById('setScriptUrl').value || state.sync.scriptUrl);
     if (!url) {
-      if (!silent) alert('Settings-এ আগে Cloudflare Worker URL দিন।');
+      if (!silent) alert('Please paste your Google Apps Script Web App URL first.');
       return false;
     }
     state.sync.scriptUrl = url;
@@ -2051,9 +2030,7 @@ Welcome from ${state.clinic.name}. You have a dental appointment scheduled on ${
     if (!silent) showToast('Google Sheets থেকে সর্বশেষ তথ্য আনা হচ্ছে...');
     try {
       const sep = url.includes('?') ? '&' : '?';
-      const authToken=sessionStorage.getItem('dcc_auth_token')||'';
-      if(!authToken) throw new Error('Login session পাওয়া যায়নি। আবার Login করুন।');
-      const bustUrl = `${url}${sep}format=json&t=${Date.now()}&token=${encodeURIComponent(authToken)}`;
+      const bustUrl = `${url}${sep}format=json&t=${Date.now()}`;
       const res = await fetch(bustUrl, { cache: 'no-store' });
       const text = await res.text();
       let json;
@@ -2110,63 +2087,11 @@ Welcome from ${state.clinic.name}. You have a dental appointment scheduled on ${
     saveState(); showToast('Security lock settings saved');
   }
 
-  function normalizeLoginId(value) {
-    const raw = String(value || '').trim();
-    if (raw.includes('@')) return raw.toLowerCase();
-    let digits = raw.replace(/[^0-9]/g, '');
-    if (digits.startsWith('00880')) digits = digits.slice(2);
-    if (digits.startsWith('880')) digits = digits.slice(3);
-    if (digits.length === 10 && digits.startsWith('1')) digits = '0' + digits;
-    return digits || raw.toLowerCase();
-  }
-
-  function togglePasswordVisibility(inputId, button) {
-    const input = document.getElementById(inputId);
-    if (!input) return;
-    const reveal = input.type === 'password';
-    input.type = reveal ? 'text' : 'password';
-    button.setAttribute('aria-label', reveal ? 'Hide password' : 'Show password');
-    button.setAttribute('title', reveal ? 'Hide password' : 'Show password');
-    button.innerHTML = reveal
-      ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a15.8 15.8 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.1 0 2.1-.2 3-.5"/></svg>'
-      : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
-  }
-
-  async function authApi(payload) {
-    const url = normalizeScriptUrl((state.sync && state.sync.scriptUrl) || document.getElementById('setScriptUrl')?.value || '');
-    if (!url) throw new Error('Settings থেকে Cloudflare Worker Proxy URL সেট করুন।');
-    const res = await fetch(url, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
-    const raw = await res.text();
-    let data; try { data=JSON.parse(raw); } catch(e) { throw new Error('API JSON দেয়নি। Worker URL/Deployment পরীক্ষা করুন।'); }
-    if (!res.ok || data.status !== 'success') throw new Error(data.message || 'অনুরোধ সফল হয়নি।');
-    return data;
-  }
-  async function attemptUnlock() {
-    const user=document.getElementById('unlockUser').value.trim();
-    const pass=document.getElementById('unlockPass').value;
-    const box=document.getElementById('loginError');
-    box.style.display='block'; box.textContent='Login যাচাই হচ্ছে…';
-    try {
-      const data=await authApi({action:'authLogin',user:user,password:pass});
-      sessionStorage.setItem('dcc_auth_token',data.token);
-      box.style.display='none'; box.textContent='';
-      document.getElementById('lockScreen').classList.remove('open');
-      document.getElementById('unlockPass').value='';
-      if(data.resetRequired) alert('প্রথম Login সম্পন্ন। অনুগ্রহ করে Forgot Password থেকে নতুন Password সেট করুন।');
-    } catch(err) { box.textContent=err.message || 'Login করা যায়নি। Apps Script URL ও deployment access পরীক্ষা করুন।'; }
-  }
-  async function forgotClinicPassword() {
-    const user=document.getElementById('unlockUser').value.trim() || prompt('নিবন্ধিত Email বা Mobile Number দিন:');
-    if(!user)return;
-    try {
-      await authApi({action:'resetRequest',user:user});
-      const otp=prompt('আপনার নিবন্ধিত Email-এ পাঠানো ৬ সংখ্যার OTP দিন:'); if(!otp)return;
-      const verified=await authApi({action:'resetVerify',otp:otp});
-      const a=prompt('নতুন Password দিন (কমপক্ষে ১০ অক্ষর):'); if(!a)return;
-      const b=prompt('নতুন Password আবার লিখুন:'); if(a!==b)throw new Error('দুইটি Password মিলছে না।');
-      await authApi({action:'resetComplete',resetToken:verified.resetToken,password:a});
-      alert('নতুন Password সেট হয়েছে। এখন Login করুন।');
-    } catch(err) { alert(err.message || 'Password Reset করা যায়নি।'); }
+  function attemptUnlock() {
+    const u = document.getElementById('unlockUser').value.trim();
+    const p = document.getElementById('unlockPass').value;
+    if (u === state.security.user && p === state.security.pass) document.getElementById('lockScreen').classList.remove('open');
+    else alert('Invalid Email/Mobile or Password.');
   }
 
   function exportJsonBackup() {
@@ -2312,21 +2237,20 @@ Welcome from ${state.clinic.name}. You have a dental appointment scheduled on ${
     populateClinicalDropdowns();
     document.getElementById('rxDate').value = todayStr();
     document.getElementById('accountDateInput').value = todayStr();
-    document.getElementById('lockClinicName').textContent = state.clinic.name;
-    document.getElementById('lockBadge').textContent = getInitials(state.clinic.name);
-    // Central login is mandatory on every browser/device. A token is browser-session scoped.
-    if (!sessionStorage.getItem('dcc_auth_token')) {
+    if (state.security && state.security.enabled && state.security.pass) {
+      document.getElementById('lockClinicName').textContent = state.clinic.name;
+      document.getElementById('lockBadge').textContent = getInitials(state.clinic.name);
       document.getElementById('lockScreen').classList.add('open');
     }
     renderAll();
     onSelectActivePatient();
-    if (state.sync && state.sync.scriptUrl && sessionStorage.getItem('dcc_auth_token')) {
+    if (state.sync && state.sync.scriptUrl) {
       pullFromGoogleSheets(true);
     }
   });
 
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible' && state.sync && state.sync.scriptUrl && sessionStorage.getItem('dcc_auth_token')) {
+    if (document.visibilityState === 'visible' && state.sync && state.sync.scriptUrl) {
       pullFromGoogleSheets(true);
     }
   });
