@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Dental Care &amp; Cure Center — V6.3.1 Login Fix</title>
+  <title>Dental Care &amp; Cure Center — V10</title>
   <meta name="theme-color" content="#047857" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -810,7 +810,7 @@
           <span class="badge badge-gray" id="syncEngineBadge">Ready</span>
         </div>
         <div style="font-size:12px; color:var(--muted); margin-bottom:12px; line-height:1.45;">
-          প্রথমে Apps Script Web App এবং Cloudflare Worker Proxy সেটআপ করুন। নিচে Worker URL দিন—Apps Script-এর /exec URL নয়।
+          প্রথমে Cloudflare Worker Deploy করুন। নিচে Worker URL দিন—Apps Script-এর /exec URL এখানে দেবেন না।
         </div>
         <div class="form-group">
           <label>Secure API Proxy URL</label>
@@ -1990,7 +1990,7 @@ Welcome from ${state.clinic.name}. You have a dental appointment scheduled on ${
 
   async function testGoogleConnection() {
     const url = normalizeScriptUrl(document.getElementById('setScriptUrl').value || state.sync.scriptUrl);
-    if (!url) { alert('আগে Google Apps Script Web App URL দিন।'); return; }
+    if (!url) { alert('আগে Cloudflare Worker URL দিন।'); return; }
     setSyncBadge('Testing...', 'amber');
     try {
       const sep = url.includes('?') ? '&' : '?';
@@ -2013,7 +2013,7 @@ Welcome from ${state.clinic.name}. You have a dental appointment scheduled on ${
   async function pushToGoogleSheets(silent = false) {
     const url = normalizeScriptUrl(document.getElementById('setScriptUrl').value || state.sync.scriptUrl);
     if (!url) {
-      if (!silent) { alert('Please paste your Google Apps Script Web App URL in Settings first.'); switchTab('settings'); }
+      if (!silent) { alert('Settings-এ আগে Cloudflare Worker URL দিন।'); switchTab('settings'); }
       return false;
     }
     state.sync.scriptUrl = url;
@@ -2043,7 +2043,7 @@ Welcome from ${state.clinic.name}. You have a dental appointment scheduled on ${
   async function pullFromGoogleSheets(silent = false) {
     const url = normalizeScriptUrl(document.getElementById('setScriptUrl').value || state.sync.scriptUrl);
     if (!url) {
-      if (!silent) alert('Please paste your Google Apps Script Web App URL first.');
+      if (!silent) alert('Settings-এ আগে Cloudflare Worker URL দিন।');
       return false;
     }
     state.sync.scriptUrl = url;
