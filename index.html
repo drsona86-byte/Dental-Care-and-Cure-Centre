@@ -810,11 +810,11 @@
           <span class="badge badge-gray" id="syncEngineBadge">Ready</span>
         </div>
         <div style="font-size:12px; color:var(--muted); margin-bottom:12px; line-height:1.45;">
-          Apps Script-এ <code>Code.gs</code> পেস্ট করে <strong>Deploy → New deployment → Web app</strong> দিন (<strong>Execute as: Me</strong>, <strong>Who has access: Anyone</strong>) এবং <code>/exec</code> লিংকটি নিচে দিন।
+          প্রথমে Apps Script Web App এবং Cloudflare Worker Proxy সেটআপ করুন। নিচে Worker URL দিন—Apps Script-এর /exec URL নয়।
         </div>
         <div class="form-group">
-          <label>Google Apps Script Web App URL (/exec)</label>
-          <input type="url" id="setScriptUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+          <label>Secure API Proxy URL</label>
+          <input type="url" id="setScriptUrl" placeholder="https://your-worker.yourname.workers.dev" />
         </div>
         <div class="form-group">
           <label>Connected Google Account Email (Optional Note)</label>
@@ -1972,8 +1972,8 @@ Welcome from ${state.clinic.name}. You have a dental appointment scheduled on ${
 
   function saveGoogleConfig() {
     const url = normalizeScriptUrl(document.getElementById('setScriptUrl').value);
-    if (url && !url.includes('script.google.com/macros/s/')) {
-      alert('সঠিক Google Apps Script Web App (/exec) URL দিন।');
+    if (url && !/^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev(?:\/.*)?$/i.test(url)) {
+      alert('Cloudflare Worker-এর HTTPS URL দিন (workers.dev)।')
       return;
     }
     state.sync.scriptUrl = url;
@@ -1994,7 +1994,7 @@ Welcome from ${state.clinic.name}. You have a dental appointment scheduled on ${
     setSyncBadge('Testing...', 'amber');
     try {
       const sep = url.includes('?') ? '&' : '?';
-      const res = await fetch(`${url}${sep}format=json&t=${Date.now()}`, { cache: 'no-store' });
+      const res = await fetch(`${url}${sep}format=json&t=${Date.now()}&token=${encodeURIComponent(sessionStorage.getItem('dcc_auth_token')||'')}`, { cache: 'no-store' });
       const text = await res.text();
       const json = JSON.parse(text);
       if (json.status === 'success' || json.status === 'empty') {
@@ -2022,9 +2022,13 @@ Welcome from ${state.clinic.name}. You have a dental appointment scheduled on ${
     if (!silent) showToast('Google Sheets-এ তথ্য পাঠানো হচ্ছে...');
     try {
       const payloadUpdatedAt = state.updatedAt;
-      await fetch(url, {method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(state)});
+      const authToken=sessionStorage.getItem('dcc_auth_token')||'';
+      if(!authToken) throw new Error('Login session পাওয়া যায়নি। আবার Login করুন।');
+      const postRes=await fetch(url, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...state,_authToken:authToken})});
+      const postText=await postRes.text(); let postJson; try{postJson=JSON.parse(postText)}catch(e){throw new Error('Proxy থেকে বৈধ JSON পাওয়া যায়নি। Worker/GAS URL পরীক্ষা করুন।')}
+      if(!postRes.ok||postJson.status!=='success') throw new Error(postJson.message||'Google Sheets-এ তথ্য লেখা যায়নি।');
       const sep=url.includes('?')?'&':'?';
-      const verifyRes=await fetch(`${url}${sep}format=json&verify=${Date.now()}`,{cache:'no-store'});
+      const verifyRes=await fetch(`${url}${sep}format=json&verify=${Date.now()}&token=${encodeURIComponent(authToken)}`,{cache:'no-store'});
       const verifyJson=await verifyRes.json();
       if(verifyJson.status!=='success'||!verifyJson.data||verifyJson.data.updatedAt!==payloadUpdatedAt) throw new Error('Google Sheet write could not be verified. Check Apps Script deployment and permissions.');
       state.sync.lastSyncedAt=new Date().toLocaleString();localStorage.setItem(STORAGE_KEY,JSON.stringify(state));setSyncBadge('Synced','green');renderAll();
@@ -2047,7 +2051,9 @@ Welcome from ${state.clinic.name}. You have a dental appointment scheduled on ${
     if (!silent) showToast('Google Sheets থেকে সর্বশেষ তথ্য আনা হচ্ছে...');
     try {
       const sep = url.includes('?') ? '&' : '?';
-      const bustUrl = `${url}${sep}format=json&t=${Date.now()}`;
+      const authToken=sessionStorage.getItem('dcc_auth_token')||'';
+      if(!authToken) throw new Error('Login session পাওয়া যায়নি। আবার Login করুন।');
+      const bustUrl = `${url}${sep}format=json&t=${Date.now()}&token=${encodeURIComponent(authToken)}`;
       const res = await fetch(bustUrl, { cache: 'no-store' });
       const text = await res.text();
       let json;
@@ -2127,15 +2133,11 @@ Welcome from ${state.clinic.name}. You have a dental appointment scheduled on ${
   }
 
   async function authApi(payload) {
-    let url = normalizeScriptUrl((state.sync && state.sync.scriptUrl) || document.getElementById('setScriptUrl')?.value || '');
-    if (!url) {
-      url = normalizeScriptUrl(prompt('আপনার Google Apps Script Web App URL (/exec) দিন:') || '');
-      if (!url) throw new Error('Apps Script URL ছাড়া Login করা যাবে না।');
-      state.sync = state.sync || {}; state.sync.scriptUrl = url;
-      try { localStorage.setItem('dcc_state', JSON.stringify(state)); } catch(e) {}
-    }
-    const res = await fetch(url, {method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
-    const data = await res.json();
+    const url = normalizeScriptUrl((state.sync && state.sync.scriptUrl) || document.getElementById('setScriptUrl')?.value || '');
+    if (!url) throw new Error('Settings থেকে Cloudflare Worker Proxy URL সেট করুন।');
+    const res = await fetch(url, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const raw = await res.text();
+    let data; try { data=JSON.parse(raw); } catch(e) { throw new Error('API JSON দেয়নি। Worker URL/Deployment পরীক্ষা করুন।'); }
     if (!res.ok || data.status !== 'success') throw new Error(data.message || 'অনুরোধ সফল হয়নি।');
     return data;
   }
@@ -2310,20 +2312,21 @@ Welcome from ${state.clinic.name}. You have a dental appointment scheduled on ${
     populateClinicalDropdowns();
     document.getElementById('rxDate').value = todayStr();
     document.getElementById('accountDateInput').value = todayStr();
-    if (state.security && state.security.enabled && state.security.pass) {
-      document.getElementById('lockClinicName').textContent = state.clinic.name;
-      document.getElementById('lockBadge').textContent = getInitials(state.clinic.name);
+    document.getElementById('lockClinicName').textContent = state.clinic.name;
+    document.getElementById('lockBadge').textContent = getInitials(state.clinic.name);
+    // Central login is mandatory on every browser/device. A token is browser-session scoped.
+    if (!sessionStorage.getItem('dcc_auth_token')) {
       document.getElementById('lockScreen').classList.add('open');
     }
     renderAll();
     onSelectActivePatient();
-    if (state.sync && state.sync.scriptUrl) {
+    if (state.sync && state.sync.scriptUrl && sessionStorage.getItem('dcc_auth_token')) {
       pullFromGoogleSheets(true);
     }
   });
 
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible' && state.sync && state.sync.scriptUrl) {
+    if (document.visibilityState === 'visible' && state.sync && state.sync.scriptUrl && sessionStorage.getItem('dcc_auth_token')) {
       pullFromGoogleSheets(true);
     }
   });
