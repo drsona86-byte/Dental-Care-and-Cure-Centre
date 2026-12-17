@@ -510,7 +510,8 @@
       </div>
       <div id="loginError" class="login-error" role="alert" aria-live="polite"></div>
       <button class="btn btn-primary btn-full" onclick="attemptUnlock()">Unlock Clinic Ledger</button>
-      <p class="login-help">Login হচ্ছে না? একই ব্রাউজার ও একই ওয়েবসাইট ঠিকানা ব্যবহার করুন। Password ভুলে গেলে আগের JSON Backup দিয়ে ডেটা Restore করতে হবে; অ্যাপ নিজে থেকে Password উদ্ধার করতে পারে না।</p>
+      <p style="text-align:center;margin:12px 0 0"><a href="#" onclick="forgotClinicPassword();return false">Forgot Password?</a></p>
+      <p class="login-help">যেকোনো ব্রাউজার থেকে কেন্দ্রীয় Login ব্যবহার করুন। Password Reset করতে নিবন্ধিত Email প্রয়োজন।</p>
     </div>
   </div>
 
@@ -2125,23 +2126,45 @@ Welcome from ${state.clinic.name}. You have a dental appointment scheduled on ${
       : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
   }
 
-  function attemptUnlock() {
-    const enteredUser = document.getElementById('unlockUser').value;
-    const enteredPass = document.getElementById('unlockPass').value;
-    const errorBox = document.getElementById('loginError');
-    const saved = state.security || { user: '', pass: '', enabled: false };
-    const userMatches = normalizeLoginId(enteredUser) === normalizeLoginId(saved.user);
-    const passMatches = enteredPass === String(saved.pass || '');
-    if (saved.enabled && saved.pass && userMatches && passMatches) {
-      document.getElementById('lockScreen').classList.remove('open');
-      errorBox.style.display = 'none'; errorBox.textContent = '';
-      document.getElementById('unlockPass').value = '';
-      return;
+  async function authApi(payload) {
+    let url = normalizeScriptUrl((state.sync && state.sync.scriptUrl) || document.getElementById('setScriptUrl')?.value || '');
+    if (!url) {
+      url = normalizeScriptUrl(prompt('আপনার Google Apps Script Web App URL (/exec) দিন:') || '');
+      if (!url) throw new Error('Apps Script URL ছাড়া Login করা যাবে না।');
+      state.sync = state.sync || {}; state.sync.scriptUrl = url;
+      try { localStorage.setItem('dcc_state', JSON.stringify(state)); } catch(e) {}
     }
-    errorBox.textContent = !saved.enabled || !saved.pass
-      ? 'এই ব্রাউজারে Clinic Lock সেট করা নেই বা সংরক্ষিত Login তথ্য পাওয়া যায়নি। আগে যে ব্রাউজার/ওয়েবসাইটে Lock সেট করেছিলেন সেটি ব্যবহার করুন।'
-      : 'Email/Mobile অথবা Password মিলছে না। মোবাইল নম্বর 01XXXXXXXXX বা +8801XXXXXXXXX—দুইভাবেই চেষ্টা করুন।';
-    errorBox.style.display = 'block';
+    const res = await fetch(url, {method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+    const data = await res.json();
+    if (!res.ok || data.status !== 'success') throw new Error(data.message || 'অনুরোধ সফল হয়নি।');
+    return data;
+  }
+  async function attemptUnlock() {
+    const user=document.getElementById('unlockUser').value.trim();
+    const pass=document.getElementById('unlockPass').value;
+    const box=document.getElementById('loginError');
+    box.style.display='block'; box.textContent='Login যাচাই হচ্ছে…';
+    try {
+      const data=await authApi({action:'authLogin',user:user,password:pass});
+      sessionStorage.setItem('dcc_auth_token',data.token);
+      box.style.display='none'; box.textContent='';
+      document.getElementById('lockScreen').classList.remove('open');
+      document.getElementById('unlockPass').value='';
+      if(data.resetRequired) alert('প্রথম Login সম্পন্ন। অনুগ্রহ করে Forgot Password থেকে নতুন Password সেট করুন।');
+    } catch(err) { box.textContent=err.message || 'Login করা যায়নি। Apps Script URL ও deployment access পরীক্ষা করুন।'; }
+  }
+  async function forgotClinicPassword() {
+    const user=document.getElementById('unlockUser').value.trim() || prompt('নিবন্ধিত Email বা Mobile Number দিন:');
+    if(!user)return;
+    try {
+      await authApi({action:'resetRequest',user:user});
+      const otp=prompt('আপনার নিবন্ধিত Email-এ পাঠানো ৬ সংখ্যার OTP দিন:'); if(!otp)return;
+      const verified=await authApi({action:'resetVerify',otp:otp});
+      const a=prompt('নতুন Password দিন (কমপক্ষে ১০ অক্ষর):'); if(!a)return;
+      const b=prompt('নতুন Password আবার লিখুন:'); if(a!==b)throw new Error('দুইটি Password মিলছে না।');
+      await authApi({action:'resetComplete',resetToken:verified.resetToken,password:a});
+      alert('নতুন Password সেট হয়েছে। এখন Login করুন।');
+    } catch(err) { alert(err.message || 'Password Reset করা যায়নি।'); }
   }
 
   function exportJsonBackup() {
